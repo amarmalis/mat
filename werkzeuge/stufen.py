@@ -148,8 +148,7 @@ def leitlinie(d):
     tx = stufen_texte(d)
     st, sonst, neu = [], [], set()
     for s, texte in tx.items():
-        if not lesebezug(texte):
-            st.append((s, f"{STERNE[s]}: Kein Satz zum Lesen oder zu Büchern, mit denen die Kinder etwas tun (L1).")); neu.add(s)
+        # L1 (Lesebezug) ist seit v4_24 durch den festen Stöber-Satz der Website immer erfüllt und wird nicht mehr geprüft.
         if texte and not texte[0].rstrip().endswith("?"):
             st.append((s, f"{STERNE[s]}: Abschnitt 1 endet nicht mit einer Frage, die der Besuch beantwortet (L2).")); neu.add(s)
         for t in texte:

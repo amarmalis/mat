@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "schema_version": "0.8",
+    "lerngruppe": "4713",
+    "erzeugt_von": "Claude Sonnet 5.5",
+    "prompt_version": "system_2 v0.10",
+    "erzeugt_am": "2026-11-14",
+    "hinweis": null
+  },
+  "rahmen": {
+    "_herkunft": "P",
+    "klasse": "3b",
+    "bibliothek": "Stadtbibliothek Straubing",
+    "programmtitel": "Bibliotheksdetektive",
+    "bilder": [
+      {
+        "datei": "bilder/bibliothek_kinderbereich.jpg",
+        "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen",
+        "nachweis": {
+          "text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt",
+          "titel": "Colourful children's library in Chelmsford",
+          "urheber": "Libraries Team",
+          "quelle": "https://www.flickr.com/photos/135302410@N02/40360811374/",
+          "lizenz": "CC BY 2.0",
+          "lizenz_url": "https://creativecommons.org/licenses/by/2.0/",
+          "hinweis": "Platzhalter für den Prototyp, nicht die Stadtbibliothek Straubing"
+        }
+      }
+    ]
+  },
+  "generiert": {
+    "_herkunft": "G",
+    "brief": {
+      "text": "Hallo 3b!\nIch bin Frido, ein Biber. Bald besucht ihr die Stadtbibliothek Straubing und das Programm „Bibliotheksdetektive“. Schon der Name klingt spannend. Am Ende der Stunde schreibt ihr der Bibliothek einen Brief, und ich bringe ihn hin.\neuer Frido",
+      "quellen": [
+        "lerngruppe.klasse",
+        "programmprofil.bibliothek",
+        "programmprofil.titel"
+      ]
+    },
+    "bibliotheksblick": [
+      {
+        "bild": 0,
+        "quellen": [
+          "programmprofil.foto"
+        ]
+      }
+    ],
+    "sachtext": {
+      "quellen": [
+        "programmprofil.titel",
+        "programmprofil.worum_geht_es",
+        "programmprofil.buch_oder_thema",
+        "programmprofil.taetigkeiten",
+        "programmprofil.taetigkeiten_weiteres",
+        "programmprofil.orte"
+      ],
+      "abschnitte": [
+        {
+          "text": {
+            "stufe1": "Beim Besuch seid ihr Detektive. Jemand hat eine Bücherkiste gestohlen. Der Dieb heißt Mr. X. Ihr löst Rätsel und Puzzles. Ihr nehmt Kontakt mit Mr. X auf. Findet ihr die Kiste?",
+            "stufe2": "Beim Besuch werdet ihr zu Detektiven. Jemand hat eine Bücherkiste gestohlen, und der Dieb heißt Mr. X. Ihr löst Rätsel und Puzzles und nehmt Kontakt mit Mr. X auf. Findet ihr die Kiste?",
+            "stufe3": "Bei eurem Besuch werdet ihr zu Detektiven, weil jemand eine Bücherkiste gestohlen hat. Der Dieb heißt Mr. X, und ihr nehmt Kontakt mit ihm auf. Damit ihr die Kiste aufspüren könnt, löst ihr Rätsel und Puzzles. Wisst ihr schon, ob ihr die Kiste finden werdet?",
+            "bild": [
+              {
+                "picto": 9191,
+                "wort": "Detektiv"
+              },
+              {
+                "picto": 6947,
+                "wort": "suchen"
+              },
+              {
+                "picto": 37058,
+                "wort": "Kiste"
+              },
+              {
+                "picto": 4674,
+                "wort": "Dieb"
+              }
+            ]
+          }
+        },
+        {
+          "text": {
+            "stufe1": "Ihr erkundet die Kinderbibliothek. Als Detektive bekommt ihr am Ende einen Ausweis. Ihr habt Zeit zum Stöbern. Ihr habt eine Lesefutter-Karte. Damit sucht ihr euch ein Buch aus.",
+            "stufe2": "Ihr erkundet die Kinderbibliothek. Am Ende bekommt ihr einen Detektiv-Ausweis. Beim Besuch habt ihr auch Zeit zum Stöbern. Mit eurer Lesefutter-Karte sucht ihr euch selbst ein Buch aus.",
+            "stufe3": "Während ihr die Kinderbibliothek erkundet, seid ihr als Detektive unterwegs. Zum Abschluss des Besuchs bekommt ihr einen Detektiv-Ausweis. Beim Besuch habt ihr auch Zeit zum Stöbern. Mit eurer Lesefutter-Karte sucht ihr euch selbst ein Buch aus, das euch gefällt.",
+            "bild": [
+              {
+                "picto": 3065,
+                "wort": "Bibliothek"
+              },
+              {
+                "picto": 16907,
+                "wort": "erkunden"
+              },
+              {
+                "picto": 4751,
+                "wort": "Ausweis"
+              },
+              {
+                "picto": 11694,
+                "wort": "aussuchen"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "uebersetzungen": {
+      "uk": {
+        "stufe": "stufe1",
+        "abschnitte": [
+          "Під час візиту ви — детективи. Хтось украв скриню з книжками. Злодій називається Mr. X. Ви розв’язуєте загадки та пазли. Ви зв’язуєтеся з Mr. X. Чи знайдете ви скриню?",
+          "Ви досліджуєте дитячу бібліотеку. Наприкінці, як детективи, ви отримаєте посвідчення. У вас є час, щоб походити й подивитися книжки. У вас є картка «Lesefutter-Karte». З нею ви самі вибираєте собі книжку."
+        ]
+      }
+    },
+    "wortbilder": [
+      {
+        "picto": 9191,
+        "wort": "Detektive"
+      },
+      {
+        "picto": 37058,
+        "wort": "Kiste"
+      },
+      {
+        "picto": 4674,
+        "wort": "Dieb"
+      },
+      {
+        "picto": 24829,
+        "wort": "Rätsel"
+      },
+      {
+        "picto": 2540,
+        "wort": "Puzzles"
+      },
+      {
+        "picto": 4751,
+        "wort": "Ausweis"
+      },
+      {
+        "picto": 2450,
+        "wort": "Buch"
+      },
+      {
+        "picto": 16907,
+        "wort": "erkundet"
+      },
+      {
+        "picto": 6947,
+        "wort": "sucht"
+      }
+    ],
+    "antwortbrief": {
+      "anrede": "Liebe Stadtbibliothek Straubing,",
+      "einleitung": "Wir sind die Klasse 3b und kommen bald zu euch in die Bibliothek. Wir freuen uns schon auf die Bibliotheksdetektive. Wir wollen die gestohlene Bücherkiste finden!",
+      "vor_vermutungen": "Wir haben schon überlegt, was uns erwarten könnte:",
+      "vor_fragen": "Wir haben auch noch Fragen an euch:",
+      "schluss": "Wir hoffen, dass wir die Bücherkiste und Mr. X finden. Wir freuen uns auf den Besuch!",
+      "gruss": "Bis bald, eure 3b"
+    },
+    "luecken": [
+      "Ob die Kinder beim Besuch Bücher ausleihen können, ist noch offen.",
+      "Was die Kinder zum Besuch mitbringen sollen, ist noch offen."
+    ]
+  }
+}

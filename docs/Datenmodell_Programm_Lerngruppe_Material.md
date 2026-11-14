@@ -36,7 +36,7 @@ Unverändert Schema 0.4. Die Felder bleiben, ihre Wirkung ändert sich.
 | `jahrgaenge` | Liste | 2.3 | mindestens ein Wert aus 1, 2, 3, 4 |
 | `lesestufen` | Liste | 3.1 | mindestens ein Wert aus `stufe1` (⭐), `stufe2` (⭐⭐), `stufe3` (⭐⭐⭐); bisher Blatt, Baum, Wald |
 | `kaum_deutsch` | ja/nein | 3.2 | `true` oder `false` |
-| `sprachen` | Liste | 3.3/3.4 | Sprachcodes, leer bei „nein“: `ar`, `bg`, `en`, `es`, `fa`, `it`, `pl`, `ro`, `ru`, `tr`, `uk` |
+| `sprachen` | Liste | 3.3/3.4 | Sprachcodes, leer bei „nein“: `ar`, `bg`, `en`, `es`, `fa`, `it`, `pl`, `pt`, `ro`, `ru`, `tr`, `uk`, `ur` (`pt` und `ur` ergänzt am 14.11.2026 für die zweite Lerngruppe) |
 | `foerder` | Objekt | 4.1/4.2 | Anzahl je Bedarf, 0 = nicht angekreuzt: `sehen`, `lernen`, `sprache`, `motorik` |
 
 **Ableitungsregeln** (gelten für Prompt, Template und Prüfung gleichermaßen)
@@ -127,6 +127,8 @@ In der Stunde zeigt die Website den zusammengesetzten Brief in einem bearbeitbar
 
 ### Lesetipps vor Ort für ⭐⭐⭐ (ergänzt 10.11.2026, Website v4_21)
 
+**Ab Prompt v0.10 (14.11.2026) überholt:** `programmprofil.lesetipps_vor_ort` und `rahmen.lesetipps` entfallen. Die Zusatzfrage für ⭐⭐⭐ und die Kartenzeile „Das lese ich gern“ erscheinen immer, wenn die Lerngruppe ⭐⭐⭐ gewählt hat. Die Stöberzeit nennt ein fester Satz der Website unter dem letzten Abschnitt des Sachtexts (`assets/interview/de.json`: `sachtext.stoebern` in drei Fassungen, `sachtext.stoebern_uebersetzt` je Sprache); der Versuch, ihn vom Modell schreiben zu lassen (v0.10, Lauf 12), wurde verworfen. Aktueller Prompt: v0.11. Prüfregel 19 prüft L1 nicht mehr. Der folgende Absatz beschreibt den Stand v0.9.
+
 Programmprofil: neues Feld `lesetipps_vor_ort` (`true`/`false`/`null`). `true` heißt: Die Bibliothek gibt beim Besuch Lesetipps zu Büchern, Reihen oder Autorinnen, die Kinder ihr nennen. Material: `rahmen.lesetipps` (`true`/fehlt), übernommen aus dem Profil.
 
 Nur bei `true` und nur in Lesestufe ⭐⭐⭐ stellt das Tablet nach Frage 3 eine Zusatzfrage („Was liest du gern? Ein Buch, eine Reihe oder eine Autorin?“, Antwort mündlich). Beim Übertragen kommt ein vierter Schritt dazu; die Lesefutter-Karte hat die Zeile „☆☆☆ Das lese ich gern: ____“. Beim Besuch fragen die Kinder mit der Karte nach Lesetipps. Die Wünsche gehen nicht über den Antwortbrief, die Bibliothek bereitet nichts vor. Texte stehen fest in `assets/interview/de.json` (`lesetipp`), nicht vom Modell erzeugt; Prompt v0.8 bleibt unverändert. Differenzierung für starke Leser über eine Aufgabe, nicht über den Text. Grundsatz wie bei der Ausleihe: Die Website verspricht nur, was die Bibliothek zugesagt hat.
@@ -143,7 +145,7 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ### Meta
 
-`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"` bzw. `"system_2 v0.9"`), `erzeugt_am`, `hinweis`. v0.9 ändert das Schema nicht; es ergänzt nur die optionalen Rahmenfelder `lesetipps` und `bilder[].nachweis`.
+`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"`, `"system_2 v0.9"`, `"system_2 v0.10"` bzw. `"system_2 v0.11"`), `erzeugt_am`, `hinweis`. v0.9 ändert das Schema nicht; es ergänzt nur die optionalen Rahmenfelder `lesetipps` und `bilder[].nachweis`.
 
 ### Entfallen gegenüber früheren Fassungen
 

@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.4",
+  "programm": "mama-muh-in-der-buecherei",
+  "hinweis": null,
+  "quellen": {
+    "dokumente": ["Konzept_Mama_Muh_in_der_Buecherei_Klasse_3_4.pdf"],
+    "webseiten": []
+  },
+  "findet_in_bibliothek_statt": true,
+  "bibliothek": null,
+  "titel": "Mama Muh in der Bücherei",
+  "worum_geht_es": "Die Kinder lernen die Bibliothek als Ort kennen. Sie erleben die Geschichte „Mama Muh in der Bibliothek“ als Bilderbuchkino, in das Informationen zur Bücherei eingeflochten sind, und sehen anschließend eine Präsentation zur Bücherei. In Gruppen lösen sie dann mit Tablets eine Rallye (Biparcours), bei der sie versteckte Briefe mit QR-Codes und Buchstaben finden, ein Lösungswort ausknobeln und am Ende nach dem kleinen Bücherwurm suchen.",
+  "buch_oder_thema": "„Mama Muh und die Krähe“, daraus die Geschichte „Mama Muh in der Bibliothek“",
+  "taetigkeiten": ["zuhoeren", "erkunden"],
+  "taetigkeiten_weiteres": "Präsentation zur Bücherei ansehen, Teebeutel-Weitwurf, Lösungswort ausknobeln, nach dem kleinen Bücherwurm suchen",
+  "orte": null,
+  "ausleihe": null,
+  "mitbringen": null,
+  "foto": null,
+  "herkunft": {
+    "vorbefuellt_von": "system_1 v0.3",
+    "geprueft_von": null,
+    "geprueft_am": null
+  },
+  "belege": {
+    "findet_in_bibliothek_statt": "QUELLE 1: Kleinsten Bücherwurm in der Bibliothek verstecken",
+    "titel": "QUELLE 1: Konzept „Mama Muh in der Bücherei“",
+    "worum_geht_es": "QUELLE 1: Ziel: Kinder lernen die Bibliothek als Ort kennen",
+    "buch_oder_thema": "QUELLE 1: Buch „Mama Muh und die Krähe“ und daraus die Geschichte „Mama Muh in der Bibliothek“",
+    "taetigkeiten": "QUELLE 1: Nach dem Ende der Präsentation folgt die Biparcours-Rallye.",
+    "taetigkeiten_weiteres": "QUELLE 1: Teebeutel-Weitwurf vorbereiten (Startlinie markieren,"
+  }
+}

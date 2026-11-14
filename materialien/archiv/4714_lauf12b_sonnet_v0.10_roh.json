@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "schema_version": "0.8",
+    "lerngruppe": "4714",
+    "erzeugt_von": "Claude Sonnet 5.5",
+    "prompt_version": "system_2 v0.10",
+    "erzeugt_am": "2026-11-14",
+    "hinweis": null
+  },
+  "rahmen": {
+    "_herkunft": "P",
+    "klasse": "4a",
+    "bibliothek": "Stadtbücherei Düsseldorf",
+    "programmtitel": "Mama Muh in der Bücherei",
+    "bilder": [
+      {
+        "datei": "bilder/bibliothek_kinderbereich.jpg",
+        "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen",
+        "nachweis": {
+          "text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt",
+          "titel": "Colourful children's library in Chelmsford",
+          "urheber": "Libraries Team",
+          "quelle": "https://www.flickr.com/photos/135302410@N02/40360811374/",
+          "lizenz": "CC BY 2.0",
+          "lizenz_url": "https://creativecommons.org/licenses/by/2.0/",
+          "hinweis": "Platzhalter für den Prototyp, nicht die Stadtbücherei Düsseldorf"
+        }
+      }
+    ]
+  },
+  "generiert": {
+    "_herkunft": "G",
+    "brief": {
+      "text": "Hallo 4a!\nIch bin Frido, ein Biber. Bald besucht ihr die Stadtbücherei Düsseldorf und das Programm „Mama Muh in der Bücherei“. Was euch dort wohl erwartet? Am Ende dieser Stunde schreibt ihr der Bücherei einen Brief, und ich bringe ihn hin.\neuer Frido",
+      "quellen": [
+        "lerngruppe.klasse",
+        "programmprofil.bibliothek",
+        "programmprofil.titel"
+      ]
+    },
+    "bibliotheksblick": [
+      {
+        "bild": 0,
+        "quellen": [
+          "programmprofil.foto"
+        ]
+      }
+    ],
+    "sachtext": {
+      "quellen": [
+        "programmprofil.titel",
+        "programmprofil.worum_geht_es",
+        "programmprofil.buch_oder_thema",
+        "programmprofil.taetigkeiten"
+      ],
+      "abschnitte": [
+        {
+          "text": {
+            "stufe1": "Ihr hört eine Geschichte von Mama Muh. Dann sucht ihr in Gruppen Briefe. Ihr habt Zeit zum Stöbern. Mit eurer Lesefutter-Karte sucht ihr ein Buch aus. Findet ihr den Bücherwurm?",
+            "stufe2": "Zuerst hört ihr die Geschichte „Mama Muh in der Bibliothek“. Danach sucht ihr in Gruppen Briefe, die versteckt sind. Beim Besuch habt ihr auch Zeit zum Stöbern. Mit eurer Lesefutter-Karte sucht ihr euch selbst ein Buch aus. Findet ihr am Ende den kleinen Bücherwurm?",
+            "stufe3": "Bei eurem Besuch hört ihr zuerst die Geschichte „Mama Muh in der Bibliothek“. Danach zieht ihr in Gruppen los und sucht Briefe, die versteckt sind. Ihr habt auch Zeit zum Stöbern, damit ihr mit eurer Lesefutter-Karte selbst ein Buch aussuchen könnt. Wisst ihr schon, ob ihr am Ende den kleinen Bücherwurm findet?"
+          }
+        }
+      ]
+    },
+    "uebersetzungen": {
+      "ur": {
+        "stufe": "stufe1",
+        "abschnitte": [
+          "تم Mama Muh کی ایک کہانی سنتے ہو۔ پھر تم گروپوں میں خط تلاش کرتے ہو۔ تمہارے پاس کتابیں دیکھنے کا وقت بھی ہے۔ اپنے پڑھنے کے کارڈ (Lesefutter-Karte) کے ساتھ تم ایک کتاب چنتے ہو۔ کیا تم کتابی کیڑے (Bücherwurm) کو ڈھونڈ لو گے؟"
+        ]
+      },
+      "pt": {
+        "stufe": "stufe1",
+        "abschnitte": [
+          "Vocês ouvem uma história da Mama Muh. Depois, em grupos, vocês procuram cartas. Vocês têm tempo para folhear os livros. Com o seu cartão de leitura (Lesefutter-Karte), vocês escolhem um livro. Será que vocês encontram o Bücherwurm, a traça dos livros?"
+        ]
+      }
+    },
+    "wortbilder": [
+      {
+        "picto": 2381,
+        "wort": "hört"
+      },
+      {
+        "picto": 8346,
+        "wort": "Geschichte"
+      },
+      {
+        "picto": 6947,
+        "wort": "sucht"
+      },
+      {
+        "picto": 7116,
+        "wort": "Gruppen"
+      },
+      {
+        "picto": 2688,
+        "wort": "Briefe"
+      },
+      {
+        "picto": null,
+        "wort": "Stöbern",
+        "suchwort": "stöbern"
+      },
+      {
+        "picto": 2450,
+        "wort": "Buch"
+      },
+      {
+        "picto": 5990,
+        "wort": "Findet"
+      },
+      {
+        "picto": null,
+        "wort": "Bücherwurm",
+        "suchwort": "Bücherwurm"
+      }
+    ],
+    "antwortbrief": {
+      "anrede": "Liebe Stadtbücherei Düsseldorf,",
+      "einleitung": "wir sind die Klasse 4a und kommen bald zu euch. Wir freuen uns auf „Mama Muh in der Bücherei“. Wir möchten die Geschichte hören und eure Bücherei kennenlernen.",
+      "vor_vermutungen": "Wir haben schon überlegt, was uns erwarten könnte:",
+      "vor_fragen": "Wir haben auch noch Fragen an euch:",
+      "schluss": "Wir sind schon gespannt auf Mama Muh und auf eure Bücherei. Vielen Dank, dass wir zu euch kommen dürfen!",
+      "gruss": "Bis bald, eure 4a"
+    },
+    "luecken": [
+      "Ob die Kinder beim Besuch Bücher ausleihen können und wie das genau geht, ist noch offen.",
+      "Ob die Kinder etwas zum Besuch mitbringen sollen, ist noch offen."
+    ]
+  }
+}

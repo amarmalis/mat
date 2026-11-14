@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.4",
+  "programm": "mama-muh-in-der-buecherei",
+  "klasse": "4a",
+  "tablets": 6,
+  "jahrgaenge": [
+    4
+  ],
+  "lesestufen": [
+    "stufe1",
+    "stufe2",
+    "stufe3"
+  ],
+  "kaum_deutsch": false,
+  "sprachen": [
+    "ur",
+    "pt"
+  ],
+  "foerder": {
+    "sehen": 1,
+    "lernen": 2,
+    "sprache": 0,
+    "motorik": 0
+  }
+}

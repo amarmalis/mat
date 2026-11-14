@@ -291,7 +291,10 @@ input[type=text]{border:1px solid var(--line);border-radius:var(--radius-sm);pad
 .osym{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.15em}
 .sternreihe{display:inline-flex;gap:.12em;vertical-align:-.2em}
 .sternreihe svg{width:1.15em;height:1.15em}
+.stoeber{margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--line)}
 .stars .sternreihe svg{width:1.6rem;height:1.6rem}
+.choice.stufe .stars .sternreihe svg{width:3.4rem;height:3.4rem}
+.choice.stufe{padding-top:1.4rem;padding-bottom:1.4rem}
 .card .zeile3 .sym.hatbild img{width:8mm;height:8mm}
 .pic.hatbild img{display:block;width:5.2rem;height:5.2rem}
 .grid9 .pic.hatbild img{width:4rem;height:4rem}
@@ -385,8 +388,8 @@ const LIM_BRIEF = 400, LIM_WORT = 15, LIM_SUCHWORT = 30, WORTBILDER_MAX = 20;
 const LIM_AB = {anrede:80, einleitung:300, vor_vermutungen:120, vor_fragen:120, schluss:200, gruss:60};
 const AB_FELDER = ["anrede","einleitung","vor_vermutungen","vor_fragen","schluss","gruss"];
 const AB_LABEL = {anrede:"Anrede", einleitung:"Einleitung", vor_vermutungen:"Überleitung zu den Vermutungen", vor_fragen:"Überleitung zu den Fragen", schluss:"Schluss", gruss:"Gruß"};
-const SPRACHEN = {ar:["Arabisch","العربية"], bg:["Bulgarisch","Български"], en:["Englisch","English"], es:["Spanisch","Español"], fa:["Persisch","فارسی"], it:["Italienisch","Italiano"], pl:["Polnisch","Polski"], ro:["Rumänisch","Română"], ru:["Russisch","Русский"], tr:["Türkisch","Türkçe"], uk:["Ukrainisch","Українська"]};
-const RTL = ["ar","fa"];
+const SPRACHEN = {ar:["Arabisch","العربية"], bg:["Bulgarisch","Български"], en:["Englisch","English"], es:["Spanisch","Español"], fa:["Persisch","فارسی"], it:["Italienisch","Italiano"], pl:["Polnisch","Polski"], pt:["Portugiesisch","Português"], ro:["Rumänisch","Română"], ru:["Russisch","Русский"], tr:["Türkisch","Türkçe"], ur:["Urdu","اردو"], uk:["Ukrainisch","Українська"]};
+const RTL = ["ar","fa","ur"];
 
 // ===== Speicher (nur dieser Browser) =====
 function store(key, val){
@@ -450,7 +453,7 @@ const R = () => M().rahmen;
 // ===== Zustand am Whiteboard =====
 const STATE_KEY = "ms_wb_" + (MATERIAL_ID || "lokal");
 function emptyState(){ return {vermutungen:[], fragen:[], brief:null, gesendet:false}; }
-function lesetippsAn(){ return R().lesetipps===true && stufenListe().includes(3); }
+function lesetippsAn(){ return stufenListe().includes(3); }
 let WB = emptyState();
 function loadState(){
   try{ const s = JSON.parse(store(STATE_KEY)||"null"); if(s && Array.isArray(s.vermutungen)) WB = Object.assign(emptyState(), s); }catch(e){}
@@ -721,19 +724,23 @@ function textMitWortbildern(text){
 function abschnittText(){ const a = abschnitte()[T.ab]; return a ? a.text["stufe"+T.stufe] : ""; }
 function tabletSachtext(wrap){
   const a = abschnitte()[T.ab]; if(!a){ T.phase="interview"; return tabletInterview(wrap); }
-  wrap.append(el("h1",{}, IV.sachtext.titel));
+  wrap.append(el("h1",{}, fill(IV.sachtext.titel,{bibliothek:(R().bibliothek||"Bibliothek")})));
   const card = el("div",{class:"card-k"});
   const bilder = Array.isArray(a.text.bild) ? a.text.bild.filter(hatBilddatei) : [];
   if(bilder.length) card.append(el("ul",{class:"pictos","aria-label":"Bildfassung"}, bilder.map(pictoNode)));
   const text = abschnittText();
   card.append(textMitWortbildern(text));
+  const istLetzter = T.ab===abschnitte().length-1;
+  const stoeber = istLetzter && IV.sachtext.stoebern ? (IV.sachtext.stoebern["stufe"+T.stufe]||"") : "";
+  if(stoeber){ const sn = textMitWortbildern(stoeber); sn.classList.add("stoeber"); card.append(sn); }
   const ue = isObj(G().uebersetzungen) ? G().uebersetzungen : {};
   if(T.tr && ue[T.tr] && Array.isArray(ue[T.tr].abschnitte)){
-    card.append(el("div",{class:"uebers",lang:T.tr,dir:RTL.includes(T.tr)?"rtl":"ltr"}, el("p",{}, ue[T.tr].abschnitte[T.ab]||"")));
+    card.append(el("div",{class:"uebers",lang:T.tr,dir:RTL.includes(T.tr)?"rtl":"ltr"}, el("p",{}, ue[T.tr].abschnitte[T.ab]||""),
+      stoeber && IV.sachtext.stoebern_uebersetzt && IV.sachtext.stoebern_uebersetzt[T.tr] ? el("p",{}, IV.sachtext.stoebern_uebersetzt[T.tr]) : null));
   }
   wrap.append(card);
   const tools = el("div",{class:"row werkzeuge",style:"margin-top:1rem"});
-  if(T.stufe===1) tools.append(readBtn(()=>text));
+  if(T.stufe===1) tools.append(readBtn(()=>text+(stoeber?" "+stoeber:"")));
   Object.keys(ue).forEach(c=>tools.append(el("button",{class:"btn",type:"button","aria-pressed":T.tr===c?"true":"false",onclick:()=>{ T.tr = T.tr===c ? null : c; render(); }},
     spracheName(c)+" · "+spracheNativ(c))));
   if(tools.childNodes.length) wrap.append(tools);
@@ -918,7 +925,7 @@ function karte(){
       : el("div",{}, el("span",{class:"sq"}), sym(th,"sym",true), el("span",{class:"t"},th.label))))))));
   c.append(el("div",{class:"zeile3"}, el("h3",{},K.format),
     el("div",{class:"opts"}, Object.values(IV.format.optionen).map(o=>el("div",{class:"opt"}, el("span",{class:"sq"}), sym(o,"sym",true), o.kurz)))));
-  if(R().lesetipps===true) c.append(el("div",{class:"lesetipp-k"}, el("span",{class:"mini-sterne"}, sternSvg(), sternSvg(), sternSvg()), el("span",{}, IV.lesetipp.karte), el("span",{class:"l"})));
+  if(lesetippsAn()) c.append(el("div",{class:"lesetipp-k"}, el("span",{class:"mini-sterne"}, sternSvg(), sternSvg(), sternSvg()), el("span",{}, IV.lesetipp.karte), el("span",{class:"l"})));
   c.append(el("div",{class:"fund"}, el("span",{},K.fund), el("span",{class:"l"}), el("span",{class:"l voll"})));
   return c;
 }
@@ -1149,6 +1156,7 @@ function durchsicht(){
       if(isObj(u) && Array.isArray(u.abschnitte)) p.append(el("div",{class:"ro",lang:c,dir:RTL.includes(c)?"rtl":"ltr"}, el("strong",{lang:"de",dir:"ltr"}, spracheName(c)+" (maschinell übersetzt, nicht geprüft): "), u.abschnitte[i]||""));
     });
   });
+  if(IV && IV.sachtext && IV.sachtext.stoebern) p.append(el("div",{class:"ro"}, el("strong",{},"Fester Satz am Ende des Sachtexts (bei jedem Programm gleich, nicht von der KI): "), IV.sachtext.stoebern.stufe2));
   p.append(el("h3",{},"Rahmen des Antwortbriefs (Phase 3)"));
   p.append(abRahmenFeld());
   return p;
@@ -1302,7 +1310,7 @@ function llLesebezug(texte){ return texte.some(t=>stSaetze(t).some(x=>LL_LESEN.t
 function leitlinie(d){
   const tx = stTexte(d), st = [], sonst = [], neu = new Set();
   Object.entries(tx).forEach(([s,texte])=>{
-    if(!llLesebezug(texte)){ st.push(ST_STERNE[s]+": Kein Satz zum Lesen oder zu Büchern, mit denen die Kinder etwas tun (L1)."); neu.add(s); }
+    // L1 (Lesebezug) ist seit v4_24 durch den festen Stöber-Satz der Website immer erfüllt und wird nicht mehr geprüft.
     if(texte.length && !texte[0].trim().endsWith("?")){ st.push(ST_STERNE[s]+": Abschnitt 1 endet nicht mit einer Frage, die der Besuch beantwortet (L2)."); neu.add(s); }
     const k = texte.map(t=>t.match(LL_KONTROLLE)).find(Boolean); if(k){ st.push(ST_STERNE[s]+": kontrollierende Sprache „"+k[0]+"“ (L3)."); neu.add(s); }
     const sc = texte.map(t=>t.match(LL_SCHULE)).find(Boolean); if(sc){ st.push(ST_STERNE[s]+": Schul- oder Prüfungswort „"+sc[0]+"“ (L4)."); neu.add(s); }
