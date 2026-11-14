@@ -12,8 +12,18 @@
     "frage": "Welche Lesestufe wählt ihr?"
   },
   "sachtext": {
-    "titel": "Das erwartet euch in der Bibliothek",
-    "weiter": "Weiter zum Interview"
+    "titel": "Das erwartet euch in der {bibliothek}",
+    "weiter": "Weiter zum Interview",
+    "stoebern": {
+      "stufe1": "Ihr habt auch Zeit zum Stöbern. Ihr sucht mit eurer Lesefutter-Karte ein Buch aus.",
+      "stufe2": "Beim Besuch habt ihr auch Zeit zum Stöbern. Mit eurer Lesefutter-Karte sucht ihr euch selbst ein Buch aus.",
+      "stufe3": "Beim Besuch bleibt euch auch Zeit zum Stöbern, in der ihr euch mit eurer Lesefutter-Karte selbst ein Buch aussucht."
+    },
+    "stoebern_uebersetzt": {
+      "uk": "У вас є час, щоб походити й подивитися книжки. З карткою «Lesefutter-Karte» ви самі вибираєте собі книжку.",
+      "ur": "تمہارے پاس کتابیں دیکھنے کا وقت بھی ہے۔ اپنے پڑھنے کے کارڈ (Lesefutter-Karte) کے ساتھ تم ایک کتاب چنتے ہو۔",
+      "pt": "Vocês têm tempo para folhear os livros. Com o seu cartão de leitura (Lesefutter-Karte), vocês escolhem um livro."
+    }
   },
   "rollen": {
     "titel": "So geht das Interview",
