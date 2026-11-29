@@ -60,7 +60,7 @@ Schema 0.4.
 1. Varianten des Sachtexts = `lesestufen`; dazu `stufe1`, wenn `foerder.lernen` oder `foerder.sprache` größer 0 ist; dazu `bild`, wenn `kaum_deutsch` = `true` ist oder `jahrgaenge` 1 oder 2 enthält.
 2. `wortbilder` sind Pflicht, wenn `foerder.lernen` oder `foerder.sprache` größer 0 ist.
 3. Je Eintrag in `sprachen` enthält das Material eine Übersetzung des Sachtexts, und zwar der einfachsten vorhandenen Stufe (in der Regel `stufe1`).
-4. `foerder.sehen` größer 0 → die Website bietet Großdruck mit hohem Kontrast an („Große Schrift“).
+4. `foerder.sehen` größer 0 → das Tablet bietet den Knopf „Große Schrift“ an.
 5. `foerder.motorik`: keine eigene Wirkung; die Lesefutter-Karte besteht ohnehin nur aus Kreuzen.
 6. Die Vorlesefunktion zeigt die Website nur in `stufe1` (⭐).
 7. Enthält `lesestufen` den Wert `stufe3`, zeigen Tablet und Lesefutter-Karte die Zusatzfrage ⭐⭐⭐ (seit v4_24).
@@ -198,7 +198,7 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ## Prüfregeln (Schema 0.8)
 
-Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraftansicht (`index.html`, Bereich „Für die Entwicklung“) und `werkzeuge/validate08.py`; die Kennwerte für Regel 18 und die Leitlinie für Regel 19 liefert `werkzeuge/stufen.py`. Ältere Schemata prüfen `werkzeuge/validate07.py` (0.7) und `werkzeuge/validate04.py` (0.5).
+Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraftansicht (`index.html`, Bereich „Für die Entwicklung“) und `werkzeuge/validate08.py` (Aufruf aus dem Hauptordner: `python3 werkzeuge/validate08.py materialien/<ID>.json`); die Kennwerte für Regel 18 und die Leitlinie für Regel 19 liefert `werkzeuge/stufen.py`. Ältere Schemata prüfen `werkzeuge/validate07.py` (0.7) und `werkzeuge/validate04.py` (0.5).
 
 | Nr. | Regel | Bei Verstoß |
 | --- | --- | --- |
@@ -224,10 +224,11 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 
 **Ohne geladene Lerngruppe** (JSON nur eingefügt): Regel 8 prüft, dass alle Variantenfelder dieselben Varianten enthalten; die Regeln 2, 11 (Pflicht), 12 (Abgleich mit der Lerngruppe) und 17 entfallen.
 
-**Ergebnis für 4714 (Website v4_24, 29.11.2026):** kein Fehler; 3 Warnungen:
+**Ergebnis für 4714 (29.11.2026):** kein Fehler. Warnungen in beiden Prüfungen:
 - Piktogramme: 4 Wortbilder ohne Piktogramm (Tablets, Buchstaben, Bücherwurm, Rallye);
-- Regel 13: Übersetzungen länger als 180 Zeichen (ur 207/201, pt 237/230);
-- Regel 18: LIX steigt von ⭐⭐ zu ⭐⭐⭐ nur um 2,9 (31,3 → 34,2). Kennwerte Wörter je Satz 6,6 / 10,0 / 13,0.
+- Regel 13: Übersetzungen länger als 180 Zeichen (ur 207/201, pt 237/230).
+
+Abweichung bei Regel 18: Die Lehrkraftansicht meldet eine Warnung (LIX ⭐⭐ 31,3 → ⭐⭐⭐ 34,2, Anstieg 2,9 < 3), `validate08.py`/`stufen.py` melden „erfüllt“ (LIX ⭐⭐ 31,2, Anstieg 3,0). Ursache: Der ungerundete LIX von ⭐⭐ liegt bei 31,25; JavaScript (`Math.round`) rundet auf 31,3, Python (`round`) auf 31,2, und verglichen werden die gerundeten Werte. Zählungen und übrige Kennwerte sind identisch (Wörter je Satz 6,6 / 10,0 / 13,0; Nebensätze 0 / 25 / 75 %). 4714 liegt damit genau auf der Schwelle.
 
 ## Offene Punkte
 
@@ -235,6 +236,8 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 - Piktogramm-Dateien für 4714: `2450` (Buch), `2688` (Briefe), `7116` (Gruppen) fehlen in `assets/pictos/`; 4 Wortbilder haben kein Piktogramm in der Liste. Das Tablet zeigt deshalb 5 der 12 Wortbilder. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
 - `assets/interview/<sprache>.json`: keine Übersetzung des Interviews vorhanden. Ohne Datei bietet das Tablet im Interview keine Sprachwahl an; übersetzt sind nur Sachtext und Stöber-Satz.
 - `werkzeuge/stufen.py`: Der Überarbeitungsauftrag nennt L1 noch als Regel, obwohl Regel 19 L1 nicht mehr prüft.
+- Regel 18: `index.html` und `stufen.py` runden den LIX unterschiedlich und vergleichen gerundete Werte; bei Werten auf ,x5 weichen die Meldungen ab (siehe Ergebnis für 4714). Abhilfe: ungerundete Werte vergleichen, nur für die Anzeige runden.
+- `programm04.py` meldet für `mama-muh-in-der-buecherei` die fehlende Pflichtangabe `ausleihe` (Fehler); gewollt, weil die Quelle die Ausleihe nicht beschreibt.
 - Datenmodell, Prompts und Prüfwerkzeuge werden von Hand gleich gehalten.
 
 ## Umsetzungsstand
