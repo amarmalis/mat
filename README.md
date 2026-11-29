@@ -18,6 +18,7 @@ https://amarmalis.github.io/mat/index.html?id=<ID>#<Ansicht>
 
 | ID | Programm | Bibliothek | Klasse |
 | --- | --- | --- | --- |
+| 4713 | Bibliotheksdetetkive | Stadtbücherei Straubing | 2/3 | öffentlich zugängliche Programmbeschreibung
 | 4714 | Mama Muh in der Bücherei | Stadtbücherei Düsseldorf | 4a |
 
 ### Ansichten
