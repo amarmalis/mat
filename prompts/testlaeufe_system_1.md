@@ -39,5 +39,6 @@
 | v0.1 | 16.10.2026 | erste Fassung |
 | v0.2 | 17.10.2026 | nur Quelltext zählt; keine Schlüsse; Regel bei fehlendem Quelltext; Feld `findet_in_bibliothek_statt`; `orte` ohne die Bibliothek selbst; `katalog` eng gefasst; Beleglänge betont |
 | v0.3 | 17.10.2026 | `stoebern` wird von Stufe 1 nie gesetzt. Festgeschrieben: keine weitere Anpassung an einzelne Testquellen. |
+| v0.4 | 30.11.2026 | Schema 0.5: neue Felder `besonderes` (Kern des Programms für Kinder) und `erlebnisse` (Stichpunkte, nur was die Kinder vorher wissen dürfen), mit Belegen. Folge aus Testbefund 21 zu System Prompt 2 (generische Sachtexte, weil das Profil nur den Ablauf enthält). Sonst unverändert; nicht eigens getestet. Im Profil „Mama Muh in der Bücherei“ hat A. Marx die Felder anstelle der Bibliothek ausgefüllt. |
 
 Nachtrag 17.10.2026: Die Formularoption „stöbern“ (3.1) ist gestrichen, weil Stöberzeit ohnehin Voraussetzung ist; `stoebern` ist kein zulässiger Wert mehr. Der Satz zu `stoebern` in v0.3 bleibt unverändert stehen (wirkungsgleich), damit die getestete Fassung nicht verändert wird.

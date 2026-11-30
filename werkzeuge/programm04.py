@@ -1,4 +1,6 @@
-"""Programmprofil (Schema 0.4): Prüfung.
+"""Programmprofil (Schema 0.4 und 0.5): Prüfung.
+
+Schema 0.5 (30.11.2026): neue optionale Felder besonderes (2.5) und erlebnisse (2.6).
 
 Felder und Regeln: docs/Datenmodell_Programm_Lerngruppe_Material.md,
 Abschnitt Programmprofil-Datei.
@@ -41,6 +43,8 @@ FELDER = {
     "titel":                      ("2.2", True, True),
     "worum_geht_es":              ("2.3", True, True),
     "buch_oder_thema":            ("2.4", False, True),
+    "besonderes":                 ("2.5", False, True),
+    "erlebnisse":                 ("2.6", False, True),
     "taetigkeiten":               ("3.1", True, True),
     "taetigkeiten_weiteres":      ("3.1", False, True),
     "orte":                       ("3.2", True, True),
@@ -75,7 +79,8 @@ def validate_programm(p, vorbefuellt=False, quelltext=None):
     """Rückgabe: Liste (status, text), status in ok/warn/bad."""
     res = []
     add = lambda s, t: res.append((s, t))
-    add("ok" if p.get("schema_version") == "0.4" else "bad", "Schema-Version 0.4")
+    sv = p.get("schema_version")
+    add("ok" if sv in ("0.4", "0.5") else "bad", "Schema-Version 0.4 oder 0.5" + ("" if sv in ("0.4", "0.5") else " (gefunden: " + str(sv) + ")"))
     pid = p.get("programm")
     ok = isinstance(pid, str) and re.fullmatch(r"[a-z0-9-]{1,60}", pid or "") is not None
     add("ok" if ok else "bad", "Programm-ID: Kleinbuchstaben, Ziffern, Bindestrich (max. 60)")
@@ -110,6 +115,15 @@ def validate_programm(p, vorbefuellt=False, quelltext=None):
     v = p.get("worum_geht_es")
     if v is not None:
         add("ok" if isinstance(v, str) and len(v) <= 600 else "bad", "Worum geht es: max. 600 Zeichen")
+    # Das Besondere und Erlebnisse (ab Schema 0.5)
+    bs, er = p.get("besonderes"), p.get("erlebnisse")
+    if bs is not None:
+        add("ok" if isinstance(bs, str) and 0 < len(bs) <= 200 else "bad", "Das Besondere: ein Satz, max. 200 Zeichen")
+    if er is not None:
+        ok = isinstance(er, list) and 2 <= len(er) <= 6 and all(isinstance(x, str) and 0 < len(x) <= 120 for x in er)
+        add("ok" if ok else "bad", "Erlebnisse: 2–6 Stichpunkte, je max. 120 Zeichen")
+    if leer(bs) and leer(er):
+        add("warn", "Das Besondere (2.5) und Erlebnisse (2.6) fehlen – der Sachtext wird voraussichtlich nur den Ablauf aufzählen")
     # Tätigkeiten
     t = p.get("taetigkeiten")
     if t is not None:

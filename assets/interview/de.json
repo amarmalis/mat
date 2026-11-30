@@ -25,22 +25,25 @@
       "pt": "Vocês têm tempo para folhear os livros. Com o seu cartão de leitura (Lesefutter-Karte), vocês escolhem um livro."
     }
   },
+  "karte_start": {
+    "titel": "Eure Lesefutter-Karte"
+  },
   "rollen": {
     "titel": "So geht das Interview",
     "stufe1": {
-      "intro": "Bald seid ihr in der {bibliothek}. Dort könnt ihr ein Buch aussuchen. Jetzt fragt ihr euch gegenseitig, was ihr suchen wollt.",
+      "intro": "Jetzt fragt ihr euch gegenseitig: Was wollt ihr suchen?",
       "fragt": "Ein Kind fragt und tippt die Antworten an.",
       "antwortet": "Das andere Kind antwortet.",
       "tausch": "Dann tauscht ihr."
     },
     "stufe2": {
-      "intro": "Bald besucht ihr die {bibliothek}. Dort sucht ihr euch selbst ein Buch aus. Jetzt interviewt ihr euch: Was möchtet ihr suchen?",
+      "intro": "Jetzt interviewt ihr euch: Was möchtet ihr suchen?",
       "fragt": "Ein Kind fängt mit den Fragen an und tippt die Antworten an.",
       "antwortet": "Das andere Kind antwortet.",
       "tausch": "Danach tauscht ihr die Rollen."
     },
     "stufe3": {
-      "intro": "Bald besucht ihr die {bibliothek}. Dort könnt ihr stöbern und euch selbst ein Buch aussuchen. Um zu wissen, wonach ihr suchen wollt, interviewt ihr euch jetzt gegenseitig.",
+      "intro": "Jetzt interviewt ihr euch gegenseitig, um herauszufinden, wonach ihr suchen wollt.",
       "fragt": "Ein Kind fängt mit den Fragen an und tippt die Antworten an.",
       "antwortet": "Das andere Kind antwortet.",
       "tausch": "Danach tauscht ihr die Rollen."
@@ -257,9 +260,17 @@
     ]
   },
   "abschluss": {
-    "stufe1": "Super! Jetzt hat jeder seine Lesefutter-Karte. Damit findet ihr in der Bibliothek euer Buch. Viel Spaß beim Suchen!",
-    "stufe2": "Super gemacht! Jedes Kind hat jetzt seine Lesefutter-Karte. Mit ihr findet ihr in der Bibliothek ein Buch, das zu euch passt. Viel Spaß beim Suchen!",
+    "stufe1": "Super! Jetzt hat jeder seine Lesefutter-Karte. Damit könnt ihr in der Bibliothek ein Buch suchen. Viel Spaß beim Suchen!",
+    "stufe2": "Super gemacht! Jedes Kind hat jetzt seine Lesefutter-Karte. Mit ihr könnt ihr in der Bibliothek ein Buch suchen, das zu euch passt. Viel Spaß beim Suchen!",
     "stufe3": "Klasse! Jedes Kind hat jetzt seine eigene Lesefutter-Karte. Mit ihr geht ihr in der Bibliothek selbst auf Buchsuche. Viel Spaß beim Stöbern!"
+  },
+  "schluss": {
+    "titel": "Ihr seid fertig!",
+    "text": {
+      "stufe1": "Gleich geht es gemeinsam weiter.",
+      "stufe2": "Gleich geht es gemeinsam weiter.",
+      "stufe3": "Gleich geht es gemeinsam weiter."
+    }
   },
   "knopf": {
     "weiter": "Weiter",

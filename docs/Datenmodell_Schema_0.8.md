@@ -1,14 +1,14 @@
 # Datenmodell: Programm, Lerngruppe, Material (Schema 0.8)
 
-Stand: 29.11.2026 · Website v4_24 · Prompt system_2 v0.11 (aktuell) · evaluiertes Material: 4714 (Prompt v0.9)
+Stand: 30.11.2026 · Website v4_25 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.13 (aktuell) · evaluiertes Material: 4714 (Lauf 15, Prompt v0.13)
 
-Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil (Bibliotheksformular als JSON, Schema 0.4), das Lerngruppenprofil (Lehrkraft-Formular als JSON, Schema 0.4) und das Material (Ausgabe von LLM-Aufruf 2, **Schema 0.8**). Grundlage ist das Konzept „Vorbereitungsmaterial (Variante 5+1)“ vom 30.10.2026 mit der Änderung vom 31.10.2026 (Sachtext statt Geschichte). Frühere Fassungen liegen als `docs/Datenmodell_Schema_0.5.md` (verzweigte Geschichte), `docs/Datenmodell_Schema_0.6.md` (lineare Geschichte mit 4 Abschnitten) und `docs/Datenmodell_Schema_0.7.md` (lineare Geschichte mit 3 Abschnitten) im Repository.
+Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil (Bibliotheksformular als JSON, Schema 0.5), das Lerngruppenprofil (Lehrkraft-Formular als JSON, Schema 0.4) und das Material (Ausgabe von LLM-Aufruf 2, **Schema 0.8**). Grundlage ist das Konzept „Vorbereitungsmaterial (Variante 5+1)“ vom 30.10.2026 mit der Änderung vom 31.10.2026 (Sachtext statt Geschichte). Frühere Fassungen liegen als `docs/Datenmodell_Schema_0.5.md` (verzweigte Geschichte), `docs/Datenmodell_Schema_0.6.md` (lineare Geschichte mit 4 Abschnitten) und `docs/Datenmodell_Schema_0.7.md` (lineare Geschichte mit 3 Abschnitten) im Repository.
 
 ## Materialien im Prototyp
 
 | ID | Programm | Bibliothek | Klasse | Erzeugt | Rolle |
 | --- | --- | --- | --- | --- | --- |
-| **4714** | Mama Muh in der Bücherei | Stadtbücherei Düsseldorf | 4a | Lauf 11b, Claude Sonnet 5.5, Prompt v0.9, 14.11.2026 | **Referenzprogramm; Gegenstand der Expertenbewertung** |
+| **4714** | Mama Muh in der Bücherei | Stadtbücherei Düsseldorf | 4a | Lauf 15, Claude Sonnet 5.5, Prompt v0.13, Programmprofil 0.5, 30.11.2026 (bis 30.11.: Lauf 11b, Prompt v0.9) | **Referenzprogramm; Gegenstand der Expertenbewertung** |
 | 4713 | Bibliotheksdetektive | Stadtbibliothek Straubing | 3b | Lauf 10b, Claude Sonnet 5.5, Prompt v0.9, 13.11.2026 | Entwicklungsprogramm |
 
 Beide Dateien sind unveränderte Rohfassungen (ohne Nachforderung, ohne Korrektur durch die Lehrkraft). Aufruf: `index.html?id=<ID>#<Ansicht>` mit den Ansichten `klasse`, `tablet`, `suchkarte`, `lehrkraft`.
@@ -24,6 +24,7 @@ Beide Dateien sind unveränderte Rohfassungen (ohne Nachforderung, ohne Korrektu
 **Ergänzungen ohne neue Schema-Nummer:**
 - Prompt v0.9 (09./10.11.2026, Website v4_21): optionale Rahmenfelder `rahmen.lesetipps` und `rahmen.bilder[].nachweis`.
 - Website v4_24 / Prompt v0.11 (14.11.2026): `rahmen.lesetipps` und `programmprofil.lesetipps_vor_ort` entfallen; Zusatzfrage ⭐⭐⭐ und Stöber-Satz stehen fest in der Website (siehe „Feste Texte der Website“). Prompt v0.10 wurde verworfen (Lauf 12).
+- Website v4_25 (29.11.2026): keine Änderung am Schema. Darstellung: Anrede des Briefs als „Liebe <klasse>!“, Phase 2 am Whiteboard auf zwei Seiten („Lesen“, „Lesefutter-Karte“), Stöber-Satz am Tablet auf eigener Seite nach dem Sachtext, Schlussseite nach „Fertig“ (siehe „Feste Texte der Website“).
 
 ## Dateien
 
@@ -32,7 +33,7 @@ Beide Dateien sind unveränderte Rohfassungen (ohne Nachforderung, ohne Korrektu
 | `programme/<programm>.json` | Programmprofil der Bibliothek | Bibliotheksformular; Stufe 1 füllt vor, die Bibliothek prüft |
 | `lerngruppen/<ID>.json` | Angaben der Lehrkraft | Lerngruppen-Formular (von Hand im Prototyp) |
 | `materialien/<ID>.json` | Material: Fridos Brief, Sachtext, Rahmen des Antwortbriefs, Übersetzungen des Sachtexts | LLM-Aufruf 2 (Stufe 2) |
-| `assets/interview/de.json` | Wortlaut des Interviews (Fassungen „lang“ für ⭐⭐/⭐⭐⭐ und „kurz“ für ⭐), Themenlisten, Beschriftung der Lesefutter-Karte, Stöber-Satz (`sachtext.stoebern`, `sachtext.stoebern_uebersetzt`), Zusatzfrage ⭐⭐⭐ (`lesetipp`) | von Hand |
+| `assets/interview/de.json` | Wortlaut des Interviews (Fassungen „lang“ für ⭐⭐/⭐⭐⭐ und „kurz“ für ⭐), Themenlisten, Beschriftung der Lesefutter-Karte, Stöber-Satz (`sachtext.stoebern`, `sachtext.stoebern_uebersetzt`), Titel der Seite „Eure Lesefutter-Karte“ (`karte_start`), Zusatzfrage ⭐⭐⭐ (`lesetipp`), Abschluss (`abschluss`) und Schlussseite (`schluss`) | von Hand |
 | `assets/interview/<sprache>.json` | dieselbe Struktur in einer Familiensprache | einmal je Sprache übersetzt (KI-gestützt), unabhängig vom Material; **noch keine vorhanden** (`uk`, `ur`, `pt` fehlen, geprüft 29.11.2026) |
 | `assets/pictos/liste.json` | erlaubte Piktogramme: ID und Wort | von Hand, je Programm ergänzt |
 | `assets/pictos/<ID>.png` | Piktogramm-Dateien (ARASAAC) | von Hand von arasaac.org |
@@ -85,7 +86,16 @@ Daraus folgen die Varianten `stufe1`, `stufe2`, `stufe3` (keine Bildfassung, wei
 
 ## Programmprofil-Datei
 
-Schema 0.4 (Felder, Pflichtangaben, Belege und Prüfung mit `programm04.py` wie in der Fassung 0.5 beschrieben). Für Variante 5+1 sind zwei Gruppen von Feldern wichtig:
+Schema 0.5 (30.11.2026): wie Schema 0.4 (Felder, Pflichtangaben, Belege und Prüfung mit `programm04.py` wie in der Fassung 0.5 des Datenmodells beschrieben), dazu zwei optionale Felder. `programm04.py` prüft 0.4 und 0.5 und warnt, wenn beide neuen Felder fehlen. Das Profil „Mama Muh in der Bücherei“ ist auf 0.5 umgestellt, „Bibliotheksdetektive“ bleibt 0.4 (Feld `worum_geht_es` enthält dort bereits die Rahmenhandlung).
+
+| Feld | Formular | Inhalt | Regel |
+| --- | --- | --- | --- |
+| `besonderes` | 2.5 „Das Besondere an Ihrem Programm“ | was das Programm für Kinder einzigartig macht | ein Satz, höchstens 200 Zeichen; optional |
+| `erlebnisse` | 2.6 „Das erleben die Kinder“ | Figuren, Geschichten, Rätsel, was die Kinder selbst tun | 2–6 Stichpunkte, je höchstens 120 Zeichen; nur, was die Kinder vor dem Besuch wissen dürfen; optional |
+
+Grund: Testbefund 21. Ohne diese Angaben zählt der Sachtext den Ablauf aus `worum_geht_es` auf; Stilregeln im Prompt beheben das nicht (Lauf 13). Stufe 1 (System Prompt 1 v0.4) füllt die Felder aus den Unterlagen vor; die Gewichtung und die Entscheidung, was verraten werden darf, liegen bei der Bibliothek. System Prompt 2 (ab v0.13) beginnt Abschnitt 1 des Sachtexts mit `besonderes`.
+
+Für Variante 5+1 sind außerdem zwei Gruppen von Feldern wichtig:
 
 | Feld | Bedeutung in 5+1 |
 | --- | --- |
@@ -114,7 +124,7 @@ Aufbau: `meta`, `rahmen` (setzt das System), `generiert` (erzeugt das Modell).
 
 ### Sachtext
 
-`sachtext.abschnitte` ist eine Liste mit einem oder zwei Einträgen: 1 „Was passiert beim Besuch?“, 2 (nur wenn das Profil genug hergibt) „Wo seid ihr, und was gibt es noch?“. Jeder Eintrag hat ein Variantenfeld `text`. Der Sachtext ist sachlich, spricht die Kinder mit „ihr“ an und hat keine erzählende Figur; jede Aussage stammt aus dem Programmprofil. Unter dem letzten Abschnitt ergänzt die Website den festen Stöber-Satz (siehe unten); er ist nicht Teil der Materialdatei.
+`sachtext.abschnitte` ist eine Liste mit einem oder zwei Einträgen: 1 „Was passiert beim Besuch?“, 2 (nur wenn das Profil genug hergibt) „Wo seid ihr, und was gibt es noch?“. Jeder Eintrag hat ein Variantenfeld `text`. Der Sachtext ist sachlich, spricht die Kinder mit „ihr“ an und hat keine erzählende Figur; jede Aussage stammt aus dem Programmprofil. Nach dem letzten Abschnitt zeigt das Tablet den festen Stöber-Satz auf einer eigenen Seite (siehe unten); er ist nicht Teil der Materialdatei.
 
 | Variante | Regel |
 | --- | --- |
@@ -146,10 +156,14 @@ In der Stunde zeigt die Website den zusammengesetzten Brief in einem bearbeitbar
 
 Programmunabhängige Teile schreibt die Website, nicht das Modell (Entscheidung 14.11.2026, Testbefund 19):
 
-- **Stöber-Satz:** unter dem letzten Abschnitt des Sachtexts, aus `assets/interview/de.json`: `sachtext.stoebern` in drei Fassungen (`stufe1`–`stufe3`), `sachtext.stoebern_uebersetzt` je Sprache (`pt`, `uk`, `ur`). Der Versuch, ihn vom Modell schreiben zu lassen (v0.10, Lauf 12), wurde verworfen.
+- **Stöber-Satz:** seit v4_25 auf einer eigenen Tablet-Seite „Eure Lesefutter-Karte“ direkt nach dem Sachtext und vor dem Interview (v4_24: unter dem letzten Abschnitt des Sachtexts). Texte aus `assets/interview/de.json`: `sachtext.stoebern` in drei Fassungen (`stufe1`–`stufe3`), `sachtext.stoebern_uebersetzt` je Sprache (`pt`, `uk`, `ur`), Seitentitel `karte_start.titel`. Der Versuch, ihn vom Modell schreiben zu lassen (v0.10, Lauf 12), wurde verworfen. Der Satz stellt den Bezug zum Lesen her (L1): Der Sachtext beschreibt nur das Programm und muss keinen Lesebezug enthalten; im Ablauf des Tablets folgt der Lesebezug unmittelbar auf den Sachtext. Grund für die eigene Seite: Sie trennt „was beim Besuch passiert“ (Sachtext) von „was ihr selbst tut“ (Lesefutter-Karte) und leitet zum Interview über; die Einleitung des Interviews wiederholt den Satz deshalb nicht mehr (`rollen.stufeN.intro`, gekürzt).
+- **Anrede des Briefs:** Der Prompt schreibt „Hallo <klasse>!“ wortgenau vor, Prüfregel 5 prüft es. Seit v4_25 zeigt die Website die Anrede als „Liebe <klasse>!“, so wie sie den Gruß „euer Frido“ als „Euer Frido“ zeigt. Das Material bleibt unverändert; geändert wird nur die Darstellung eines festen, nicht vom Modell formulierten Teils.
+- **Schlussseite:** Seit v4_25 führt „Fertig“ nach dem Abschluss zu einer Schlussseite: „Ihr seid fertig! Gleich geht es gemeinsam weiter.“ Danach geht es am Whiteboard mit Phase 3 weiter. Für das nächste Paar wird die Seite neu geladen; das Tablet speichert nichts (v4_24: „Fertig“ setzte sofort auf die Wahl der Lesestufe zurück, was wie ein Fehler wirkte). Texte: `abschluss`, `schluss`.
+- **Phase 2 am Whiteboard:** seit v4_25 zwei Seiten statt einer („Euer Weg zur Lesefutter-Karte“ mit vier Schritten): „Lesen“ (Titel „Das erwartet euch in der Bibliothek“; 1 zu zweit zusammensetzen, 2 Code scannen mit QR-Code, 3 Lesestufe wählen) und „Lesefutter-Karte“ (1 gegenseitig interviewen, 2 Karte ausfüllen; Bild der Karte, „Die Karte nehmt ihr mit in die Bibliothek.“). Gewählt aus drei Skizzen (Variante A). „und lest“ entfällt bei Schritt 3, damit die Seite schwächere Leserinnen und Leser nicht abschreckt.
+- **Frage zu den Vermutungen (Whiteboard):** seit v4_25 „Was denkt ihr: Was macht ihr beim Besuch in der Bücherei?“ (v4_24: „Was erwartet euch beim Besuch? Was vermutet ihr?“), fest in `index.html` (`FRAGE_BIBLIOTHEK`).
 - **Zusatzfrage ⭐⭐⭐:** Hat die Lerngruppe ⭐⭐⭐ gewählt, stellt das Tablet in dieser Stufe nach Frage 3 die Zusatzfrage, was die Kinder gern lesen (Antwort mündlich); beim Übertragen kommt ein Schritt dazu, die Lesefutter-Karte hat die Zeile „Das lese ich gern“. Beim Besuch fragen die Kinder mit der Karte nach Lesetipps. Die Wünsche gehen nicht über den Antwortbrief; die Bibliothek bereitet nichts vor. Texte: `assets/interview/de.json`, Schlüssel `lesetipp` (`frage`, `hinweis`, `schritt`, `karte`). Vorausgesetzt ist, dass in der Stöberzeit jemand ansprechbar ist.
 
-**Stand v0.9 (historisch):** Die Zusatzfrage hing von `programmprofil.lesetipps_vor_ort` (`true`/`false`/`null`) ab, das als `rahmen.lesetipps` (`true`/fehlt) ins Material übernommen wurde. Material aus v0.9 – also auch 4713 und 4714 – enthält `rahmen.lesetipps: true` noch. Die Website v4_24 liest das Feld nicht mehr; es ist wirkungslos und wird von Prüfregel 16 nicht beanstandet.
+**Stand v0.9 (historisch):** Die Zusatzfrage hing von `programmprofil.lesetipps_vor_ort` (`true`/`false`/`null`) ab, das als `rahmen.lesetipps` (`true`/fehlt) ins Material übernommen wurde. Material aus v0.9 – also 4713 und die archivierte Fassung von 4714 aus Lauf 11b – enthält `rahmen.lesetipps: true` noch. Die Website v4_24 liest das Feld nicht mehr; es ist wirkungslos und wird von Prüfregel 16 nicht beanstandet.
 
 ### Bildnachweis zum Foto (ergänzt 09.11.2026, Website v4_21)
 
@@ -161,7 +175,7 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ### Meta
 
-`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"`, `"system_2 v0.9"`, `"system_2 v0.10"` bzw. `"system_2 v0.11"`), `erzeugt_am`, `hinweis`.
+`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"`, `"system_2 v0.9"`, `"system_2 v0.10"`, `"system_2 v0.11"` bzw. `"system_2 v0.12"`), `erzeugt_am`, `hinweis`.
 
 ### Entfallen gegenüber früheren Fassungen
 
@@ -171,30 +185,28 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ```json
 {
-  "meta": {"schema_version": "0.8", "lerngruppe": "4714", "erzeugt_von": "Claude Sonnet 5.5", "prompt_version": "system_2 v0.9", "erzeugt_am": "2026-11-14", "hinweis": null},
+  "meta": {"schema_version": "0.8", "lerngruppe": "4714", "erzeugt_von": "Claude Sonnet 5.5", "prompt_version": "system_2 v0.13", "erzeugt_am": "2026-11-30", "hinweis": null},
   "rahmen": {"_herkunft": "P", "klasse": "4a", "bibliothek": "Stadtbücherei Düsseldorf", "programmtitel": "Mama Muh in der Bücherei",
-    "bilder": [{"datei": "bilder/bibliothek_kinderbereich.jpg", "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen", "nachweis": {"text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt", "…": "…"}}],
-    "lesetipps": true},
+    "bilder": [{"datei": "bilder/bibliothek_kinderbereich.jpg", "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen", "nachweis": {"text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt", "…": "…"}}]},
   "generiert": {
     "_herkunft": "G",
     "brief": {"text": "Hallo 4a!\n<…>\neuer Frido", "quellen": ["lerngruppe.klasse", "programmprofil.bibliothek", "programmprofil.titel"]},
     "bibliotheksblick": [{"bild": 0, "quellen": ["programmprofil.foto"]}],
     "sachtext": {
-      "quellen": ["programmprofil.titel", "programmprofil.worum_geht_es", "programmprofil.buch_oder_thema", "programmprofil.taetigkeiten", "programmprofil.taetigkeiten_weiteres"],
+      "quellen": ["programmprofil.besonderes", "programmprofil.erlebnisse", "programmprofil.worum_geht_es", "programmprofil.buch_oder_thema", "programmprofil.taetigkeiten_weiteres"],
       "abschnitte": [
         {"text": {"stufe1": "<…>", "stufe2": "<…>", "stufe3": "<…>"}},
         {"text": {"stufe1": "<…>", "stufe2": "<…>", "stufe3": "<…>"}}
       ]
     },
     "uebersetzungen": {"ur": {"stufe": "stufe1", "abschnitte": ["<…>", "<…>"]}, "pt": {"stufe": "stufe1", "abschnitte": ["<…>", "<…>"]}},
-    "wortbilder": [{"picto": 3065, "wort": "Bibliothek"}, {"picto": null, "wort": "Rallye", "suchwort": "Rallye"}, "…"],
+    "wortbilder": [{"picto": 3065, "wort": "Bücherei"}, {"picto": null, "wort": "Rallye", "suchwort": "Rallye"}, "…"],
     "antwortbrief": {"anrede": "Liebe Stadtbücherei Düsseldorf,", "einleitung": "<…>", "vor_vermutungen": "<…>", "vor_fragen": "<…>", "schluss": "<…>", "gruss": "Bis bald, eure 4a"},
     "luecken": ["<…>", "<…>"]
   }
 }
 ```
 
-`rahmen.lesetipps` stammt aus Prompt v0.9 und ist seit v4_24 wirkungslos (siehe oben).
 
 ## Prüfregeln (Schema 0.8)
 
@@ -206,7 +218,7 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 | 2 | `meta.lerngruppe` stimmt mit der geladenen Lerngruppe überein | Warnung |
 | 3 | Rahmendaten vollständig; jedes Bild hat Datei und Beschreibung | Fehler |
 | 4 | Brief vorhanden, höchstens 400 Zeichen | Fehler |
-| 5 | Brief beginnt mit „Hallo <klasse>!“ und endet mit „euer Frido“ (Groß- und Kleinschreibung egal; die Website zeigt die Grußzeile immer als „Euer Frido“) | Warnung |
+| 5 | Brief beginnt mit „Hallo <klasse>!“ und endet mit „euer Frido“ (Groß- und Kleinschreibung egal; die Website zeigt die Anrede seit v4_25 als „Liebe <klasse>!“ und die Grußzeile als „Euer Frido“) | Warnung |
 | 6 | Blick in die Bibliothek: genau 1 Bild | Fehler |
 | 7 | Sachtext mit 1 oder 2 Abschnitten und mindestens einer Quelle | Fehler |
 | 8 | Jedes Variantenfeld enthält genau die Varianten aus Ableitungsregel 1 | Fehler |
@@ -220,23 +232,24 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 | 16 | Keine Felder aus früheren Schemata (`geschichte`, `plan`, `teamnamen`, `absenden_text`) | Fehler |
 | 17 | Tablets mindestens so viele wie Varianten | Warnung (organisatorisch) |
 | 18 | Lesestufen unterscheiden sich messbar (heuristische Zielwerte: ⭐ höchstens 8 Wörter je Satz, keine Nebensätze; ⭐⭐ mind. 1 Wort je Satz mehr als ⭐, höchstens jeder dritte Satz mit Nebensatz; ⭐⭐⭐ mind. 2 Wörter je Satz mehr als ⭐⭐, mind. jeder dritte Satz mit Nebensatz; LIX steigt von ⭐ zu ⭐⭐ um mind. 2, von ⭐⭐ zu ⭐⭐⭐ um mind. 3). Einen Überarbeitungsauftrag kann `stufen.py` erzeugen; in den Testläufen wird nicht nachgefordert (Ausblick API-Fassung). Nur in der Entwicklung sichtbar. | Warnung |
-| 19 | Leitlinie Lesemotivation in Sachtext, Brief und Antwortbrief-Rahmen: L2 Abschnitt 1 endet mit einer Frage; L3 keine kontrollierende Sprache (auch Brief und Antwortbrief-Rahmen); L4 keine Schul- oder Prüfungswörter (auch Brief). L1 (Lesebezug) ist seit v4_24 durch den festen Stöber-Satz immer erfüllt und wird nicht mehr geprüft. Prüfung mit Wortlisten; nur in der Entwicklung sichtbar. | Warnung |
+| 19 | Leitlinie Lesemotivation in Sachtext, Brief und Antwortbrief-Rahmen: L2 Abschnitt 1 endet mit einer Frage; L3 keine kontrollierende Sprache (auch Brief und Antwortbrief-Rahmen); L4 keine Schul- oder Prüfungswörter (auch Brief). L1 (Lesebezug) wird seit v4_24 nicht mehr im Material geprüft: Den Lesebezug stellt der feste Stöber-Satz der Website her, seit v4_25 auf eigener Seite direkt nach dem Sachtext. Prüfung mit Wortlisten; nur in der Entwicklung sichtbar. | Warnung |
 
 **Ohne geladene Lerngruppe** (JSON nur eingefügt): Regel 8 prüft, dass alle Variantenfelder dieselben Varianten enthalten; die Regeln 2, 11 (Pflicht), 12 (Abgleich mit der Lerngruppe) und 17 entfallen.
 
-**Ergebnis für 4714 (29.11.2026):** kein Fehler. Warnungen in beiden Prüfungen:
-- Piktogramme: 4 Wortbilder ohne Piktogramm (Tablets, Buchstaben, Bücherwurm, Rallye);
-- Regel 13: Übersetzungen länger als 180 Zeichen (ur 207/201, pt 237/230).
+**Ergebnis für 4714, Lauf 15 (30.11.2026):** kein Fehler; Regel 18 erfüllt (Wörter je Satz 5,8 / 7,3 / 11,6; Nebensätze 0 / 0 / 43 %; LIX 28,2 / 33,1 / 40,0). Warnungen:
+- Piktogramme: 5 Wortbilder ohne Piktogramm (Lösungswort, Tablets, Bilderbuchkino, Bücherwurm, Rallye);
+- Regel 13: Übersetzungen länger als 180 Zeichen (ur 216/191, pt 192/188);
+- Regel 19, L4: „lernt … kennen“ (aus dem Profil). Fehlalarm der Wortliste: „kennenlernen“ ist kein Schulwort.
 
-Abweichung bei Regel 18: Die Lehrkraftansicht meldet eine Warnung (LIX ⭐⭐ 31,3 → ⭐⭐⭐ 34,2, Anstieg 2,9 < 3), `validate08.py`/`stufen.py` melden „erfüllt“ (LIX ⭐⭐ 31,2, Anstieg 3,0). Ursache: Der ungerundete LIX von ⭐⭐ liegt bei 31,25; JavaScript (`Math.round`) rundet auf 31,3, Python (`round`) auf 31,2, und verglichen werden die gerundeten Werte. Zählungen und übrige Kennwerte sind identisch (Wörter je Satz 6,6 / 10,0 / 13,0; Nebensätze 0 / 25 / 75 %). 4714 liegt damit genau auf der Schwelle.
+Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 18 knapp verfehlt (LIX ungerundet 31,25 → 34,15, Anstieg 2,90 statt 3); `validate08.py`/`stufen.py` meldeten dort fälschlich „erfüllt“, weil sie gerundete Werte vergleichen (siehe Offene Punkte).
 
 ## Offene Punkte
 
 - Längengrenzen der Abschnitte (180/300/450) und des Briefs (400) sind Setzungen.
-- Piktogramm-Dateien für 4714: `2450` (Buch), `2688` (Briefe), `7116` (Gruppen) fehlen in `assets/pictos/`; 4 Wortbilder haben kein Piktogramm in der Liste. Das Tablet zeigt deshalb 5 der 12 Wortbilder. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
+- Piktogramme für 4714 (Lauf 15): Dateien `8346` (Geschichte) und `16907` (erkunden) mit v4_25 ergänzt. 5 Wortbilder haben kein Piktogramm in der Liste (Lösungswort, Tablets, Bilderbuchkino, Bücherwurm, Rallye); das Tablet zeigt 8 der 13 Wortbilder. Ändern ließe sich das nur im Material, das dann keine Rohfassung mehr wäre. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
 - `assets/interview/<sprache>.json`: keine Übersetzung des Interviews vorhanden. Ohne Datei bietet das Tablet im Interview keine Sprachwahl an; übersetzt sind nur Sachtext und Stöber-Satz.
-- `werkzeuge/stufen.py`: Der Überarbeitungsauftrag nennt L1 noch als Regel, obwohl Regel 19 L1 nicht mehr prüft.
-- Regel 18: `index.html` und `stufen.py` runden den LIX unterschiedlich und vergleichen gerundete Werte; bei Werten auf ,x5 weichen die Meldungen ab (siehe Ergebnis für 4714). Abhilfe: ungerundete Werte vergleichen, nur für die Anzeige runden.
+- `werkzeuge/stufen.py`: Der Überarbeitungsauftrag nennt L1 noch als Regel, obwohl Regel 19 L1 nicht mehr prüft. Die Wortliste zu L4 erfasst „kennenlernen“ als Schulwort (Fehlalarm).
+- Regel 18: `index.html` und `stufen.py` vergleichen gerundete LIX-Werte und runden unterschiedlich (JavaScript `Math.round`, Python `round`); bei Werten auf ,x5 weichen die Meldungen ab, bei 4714 meldet Python fälschlich „erfüllt“. Abhilfe: ungerundete Werte vergleichen, nur für die Anzeige runden.
 - `programm04.py` meldet für `mama-muh-in-der-buecherei` die fehlende Pflichtangabe `ausleihe` (Fehler); gewollt, weil die Quelle die Ausleihe nicht beschreibt.
 - Datenmodell, Prompts und Prüfwerkzeuge werden von Hand gleich gehalten.
 
@@ -248,6 +261,8 @@ Abweichung bei Regel 18: Die Lehrkraftansicht meldet eine Warnung (LIX ⭐⭐ 31
 
 **14.11.2026:** Zweites Programm „Mama Muh in der Bücherei“ (Stadtbücherei Düsseldorf), Lerngruppe 4714; `materialien/4714.json` ist die unveränderte Ausgabe von Lauf 11b (Claude Sonnet 5.5, Prompt v0.9). Website v4_24: Stöber-Satz und Zusatzfrage ⭐⭐⭐ fest in der Website, größere Sterne, `lesetipps_vor_ort`/`rahmen.lesetipps` entfallen. Prompt v0.10 verworfen (Lauf 12), v0.11 aktuell (ungetestet).
 
-**29.11.2026:** 4714 mit v4_24 geprüft (Ergebnis siehe Prüfregeln). 4714 ist das Material der Expertenbewertung (RQ3).
+**29.11.2026:** 4714 mit v4_24 geprüft (Ergebnis siehe Prüfregeln). 4714 ist das Material der Expertenbewertung (RQ3). Piktogramm-Dateien 2450, 2688, 7116 ergänzt. Nach dem Test am Gerät Website v4_25: Anrede „Liebe“, Phase 2 am Whiteboard auf zwei Seiten, Tablet-Seite „Eure Lesefutter-Karte“ mit Stöber-Satz nach dem Sachtext, gekürzte Interview-Einleitung, Abschlusstext ohne „findet ihr“, Schlussseite nach „Fertig“, „Große Schrift“ als erster Knopf, neue Frage zu den Vermutungen. Material 4714 unverändert.
+
+**30.11.2026:** Prompt v0.12 mit Stilregeln für den Sachtext in Lauf 13 getestet (Rohfassung `materialien/archiv/4714_lauf13_sonnet_v0.12_roh.json`), nicht übernommen (Testbefund 21). Danach Programmprofil Schema 0.5 mit `besonderes` und `erlebnisse` (System Prompt 1 v0.4), System Prompt 2 v0.13 auf Basis von v0.11; Lauf 14, dann Präsentation im Profil gestrichen, Lauf 15. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 15 (Testbefund 22); Lauf 11b, 13, 14 und 15 liegen in `materialien/archiv/`.
 
 Korrekturen der Lehrkraft speichert die Lehrkraftansicht nur im Browser; das Whiteboard zeigt sie, die Tablets nicht. Damit die Tablets sie zeigen, lädt die Entwicklerin die geprüfte Fassung herunter (Bereich „Für die Entwicklung“; `meta.hinweis` vermerkt Datum und geänderte Felder) und ersetzt damit `materialien/<ID>.json`. In der Anwendung übernähme das die Plattform: Sie speichert die freigegebene Fassung zentral und liefert sie an alle Geräte aus.

@@ -1,7 +1,7 @@
 {
-  "schema_version": "0.4",
+  "schema_version": "0.5",
   "programm": "mama-muh-in-der-buecherei",
-  "hinweis": "Stand nach Stufe 1 (system_1 v0.3, Lauf 6, Claude Sonnet 5.5) und redaktioneller Prüfung am 14.11.2026 (A. Marx, anstelle der Bibliothek). bibliothek ist eine Angabe von A. Marx, nicht aus der Quelle. orte aus der Quelle ergänzt („Information“). Teebeutel-Weitwurf aus taetigkeiten_weiteres gestrichen (in der Quelle nur als Material und Vorbereitung genannt). ausleihe bleibt null, weil die Quelle nicht sagt, wie ausgeliehen wird. Das Foto ist ein Platzhalterbild, nicht die Stadtbücherei Düsseldorf.",
+  "hinweis": "Stand nach Stufe 1 (system_1 v0.3, Lauf 6, Claude Sonnet 5.5) und redaktioneller Prüfung am 14.11.2026 (A. Marx, anstelle der Bibliothek). bibliothek ist eine Angabe von A. Marx, nicht aus der Quelle. orte aus der Quelle ergänzt („Information“). Teebeutel-Weitwurf aus taetigkeiten_weiteres gestrichen (in der Quelle nur als Material und Vorbereitung genannt). ausleihe bleibt null, weil die Quelle nicht sagt, wie ausgeliehen wird. Das Foto ist ein Platzhalterbild, nicht die Stadtbücherei Düsseldorf. Am 30.11.2026 Schema 0.5: Felder besonderes und erlebnisse von A. Marx anstelle der Bibliothek ausgefüllt (Gewichtung nach Kenntnis des Programms, Abgleich mit dem Konzept; Mama Muhs Brief bewusst nicht aufgenommen). Ebenfalls 30.11.2026: den Programmpunkt nach dem Bilderbuchkino aus worum_geht_es und taetigkeiten_weiteres gestrichen (für die Vorbereitung der Kinder nicht relevant, A. Marx, nach Lauf 14).",
   "quellen": {
     "dokumente": [
       "Konzept_Mama_Muh_in_der_Buecherei_Klasse_3_4.pdf"
@@ -11,13 +11,20 @@
   "findet_in_bibliothek_statt": true,
   "bibliothek": "Stadtbücherei Düsseldorf",
   "titel": "Mama Muh in der Bücherei",
-  "worum_geht_es": "Die Kinder lernen die Bibliothek als Ort kennen. Sie erleben die Geschichte „Mama Muh in der Bibliothek“ als Bilderbuchkino, in das Informationen zur Bücherei eingeflochten sind, und sehen anschließend eine Präsentation zur Bücherei. In Gruppen lösen sie dann mit Tablets eine Rallye (Biparcours), bei der sie versteckte Briefe mit QR-Codes und Buchstaben finden, ein Lösungswort ausknobeln und am Ende nach dem kleinen Bücherwurm suchen.",
+  "worum_geht_es": "Die Kinder lernen die Bibliothek als Ort kennen. Sie erleben die Geschichte „Mama Muh in der Bibliothek“ als Bilderbuchkino, in das Informationen zur Bücherei eingeflochten sind. In Gruppen lösen sie dann mit Tablets eine Rallye (Biparcours), bei der sie versteckte Briefe mit QR-Codes und Buchstaben finden, ein Lösungswort ausknobeln und am Ende nach dem kleinen Bücherwurm suchen.",
   "buch_oder_thema": "„Mama Muh und die Krähe“, daraus die Geschichte „Mama Muh in der Bibliothek“",
+  "besonderes": "Die Kinder erkunden die Bibliothek bei einer Biparcours-Rallye mit Tablets selbstständig in Gruppen.",
+  "erlebnisse": [
+    "Im Bilderbuchkino hören die Kinder eine spannende Geschichte von Mama Muh.",
+    "Sie lernen Familie Bücherwurm kennen.",
+    "Sie rätseln und knobeln ein Lösungswort aus.",
+    "Sie lernen die Bibliothek als Ort kennen."
+  ],
   "taetigkeiten": [
     "zuhoeren",
     "erkunden"
   ],
-  "taetigkeiten_weiteres": "Präsentation zur Bücherei ansehen, Lösungswort ausknobeln, nach dem kleinen Bücherwurm suchen",
+  "taetigkeiten_weiteres": "Lösungswort ausknobeln, nach dem kleinen Bücherwurm suchen",
   "orte": [
     "Information"
   ],
@@ -41,6 +48,6 @@
   "herkunft": {
     "vorbefuellt_von": "system_1 v0.3",
     "geprueft_von": "A. Marx (redaktionell, anstelle der Bibliothek)",
-    "geprueft_am": "2026-11-14"
+    "geprueft_am": "2026-11-30"
   }
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+<!-- Stand v4_25 (29.11.2026): Anrede „Liebe“, Phase 2 am Whiteboard auf zwei Seiten (Lesen, Lesefutter-Karte), Seite „Eure Lesefutter-Karte“ am Tablet nach dem Sachtext, Schlussseite nach „Fertig“, „Große Schrift“ zuerst, neue Frage zu den Vermutungen. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -148,6 +149,25 @@ main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
 .qr-teil p{margin:0;font-weight:700}
 .qr-box.klein{width:144px;height:144px;padding:7px}
 .qr-box.klein img,.qr-box.klein canvas{width:130px!important;height:130px!important}
+/* v4_25: Phase 2 am Whiteboard (Lesen / Lesefutter-Karte) */
+.ablauf2{list-style:none;margin:0;padding:0;display:grid;column-gap:.4rem;align-items:stretch}
+.ablauf2.drei{grid-template-columns:1fr 2.6rem 1.25fr 2.6rem 1fr}
+.ablauf2.zwei{grid-template-columns:1fr 2.6rem 1fr}
+.ablauf2 li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;background:var(--surface);border:2px solid var(--opt-b);border-radius:var(--radius-lg);padding:1.4rem 1rem;font-size:1.5rem;font-weight:700;line-height:1.3}
+.ablauf2 li.haupt{border:3px solid var(--moss)}
+.ablauf2 li.pfeil{background:none;border:0;padding:0;font-size:2.2rem;color:var(--moss)}
+.ablauf2 .ab-nr{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--moss);color:var(--moss-ink);font-size:1.3rem}
+.ablauf2 .ab-sym{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--opt-b)}
+.ablauf2 .ab-sym.paar{display:flex;gap:.2rem;width:auto;padding:0 .8rem;border-radius:999px}
+.ablauf2 .ab-sym .osym{width:2.8rem;height:2.8rem;margin:0;vertical-align:0}
+.ablauf2 .sternreihe svg{width:2.4rem;height:2.4rem}
+.ablauf2 .klein-link{font-size:1rem;font-weight:400}
+.qr-box.mittel{width:184px;height:184px;padding:7px}
+.qr-box.mittel img,.qr-box.mittel canvas{width:170px!important;height:170px!important}
+.karte-zeile{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:center}
+.karte-zeile .ziel{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.karte-zeile .ziel p{margin:0;font-size:1.3rem;font-weight:700}
+body.gross .ablauf2 li{border-color:#000}
 .klein-link{font-size:.9rem;color:var(--muted)}
 .split{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start}
 .steps{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.6rem;counter-reset:s}
@@ -381,7 +401,7 @@ const FIGUR_BOOT = "assets/biber/biber-unterwegs.svg";
 const FIGUR_BUCH = "assets/biber/biber-buch.svg";
 // Das ARASAAC-Piktogramm „Biber“ steht für Frido; die Website zeigt dafür die Frido-Figur.
 const FIGUR_PICTO = 7055;
-const FRAGE_BIBLIOTHEK = "Was erwartet euch beim Besuch? Was vermutet ihr?";
+const FRAGE_BIBLIOTHEK = "Was denkt ihr: Was macht ihr beim Besuch in der Bücherei?";
 const STUFEN = {1:{sym:"⭐", name:"ein Stern"}, 2:{sym:"⭐⭐", name:"zwei Sterne"}, 3:{sym:"⭐⭐⭐", name:"drei Sterne"}};
 const LIM_TEXT = {stufe1:180, stufe2:300, stufe3:450};
 const LIM_BRIEF = 400, LIM_WORT = 15, LIM_SUCHWORT = 30, WORTBILDER_MAX = 20;
@@ -530,8 +550,8 @@ function briefTeile(text){
 
 // ===== Whiteboard =====
 let slide = 0;
-const STEPS = ["Brief","Bibliothek","Tablets","Fragen","Antwortbrief"];
-const STEP_NAMEN = {Brief:"Fridos Brief",Bibliothek:"Vermutungen",Tablets:"Lesefutter-Karte",Fragen:"Fragen",Antwortbrief:"Antwortbrief"};
+const STEPS = ["Brief","Bibliothek","Lesen","Karte","Fragen","Antwortbrief"];
+const STEP_NAMEN = {Brief:"Fridos Brief",Bibliothek:"Vermutungen",Lesen:"Lesen",Karte:"Lesefutter-Karte",Fragen:"Fragen",Antwortbrief:"Antwortbrief"};
 function renderKlasse(app){
   if(slide>=STEPS.length) slide=STEPS.length-1;
   const col = el("div",{class:"col"});
@@ -540,7 +560,8 @@ function renderKlasse(app){
   const stage = el("section",{});
   if(name==="Brief") stage.append(slideBrief());
   if(name==="Bibliothek") stage.append(slideBibliothek());
-  if(name==="Tablets") stage.append(slideTablets());
+  if(name==="Lesen") stage.append(slideLesen());
+  if(name==="Karte") stage.append(slideKarte());
   if(name==="Fragen") stage.append(slideFragen());
   if(name==="Antwortbrief") stage.append(slideAntwortbrief());
   col.append(stage, el("div",{class:"nav no-print"},
@@ -553,7 +574,8 @@ function slideBrief(){
   const t = briefTeile(G().brief.text);
   return el("article",{class:"letter"},
     el("div",{class:"kopf"}, el("h2",{},"Post für die "+R().klasse), el("div",{class:"marke"}, el("img",{src:FIGUR_WINKT,alt:"Frido, der Biber, winkt"}))),
-    t.anrede ? el("p",{class:"anrede"}, t.anrede) : null,
+    // Seit v4_25: Die Anrede ist durch den Prompt wortgenau vorgegeben („Hallo <klasse>!“); die Website zeigt sie als „Liebe <klasse>!“ (wie „euer Frido“ → „Euer Frido“).
+    t.anrede ? el("p",{class:"anrede"}, t.anrede.replace(/^Hallo\b/,"Liebe")) : null,
     t.haupt.map(z=>el("p",{}, z)),
     t.gruss ? el("p",{class:"gruss"}, t.gruss.charAt(0).toUpperCase()+t.gruss.slice(1)) : null);
 }
@@ -588,24 +610,29 @@ function miniKarte(sterneVoll, cls){
     el("div",{class:"mk-name"}, el("span",{},"Name:"), el("i")),
     el("div",{class:"mk-zeilen"}, [0,1,2].map(()=>el("div",{class:"mk-reihe"}, [0,1,2].map(()=>el("span",{}, el("i",{class:"kasten"}), el("i",{class:"balken"})))))));
 }
-function slideTablets(){
-  const q = el("div",{class:"qr-box klein"});
-  setTimeout(()=>qr(q, tabletUrl(), 130),0);
-  const karte = (sym, text)=>el("li",{}, el("span",{class:"ab-sym"}, sym), el("span",{}, text));
-  const pfeil = ()=>el("li",{class:"pfeil","aria-hidden":"true"},"→");
+// Seit v4_25: Phase 2 am Whiteboard auf zwei Seiten (Variante A der Skizzen vom 29.11.2026): „Lesen“ und „Lesefutter-Karte“.
+function abKarte(nr, sym, text, cls){
+  return el("li",{class:cls||""}, el("span",{class:"ab-nr","aria-hidden":"true"}, String(nr)), sym, el("span",{class:"ab-text"}, text));
+}
+function abPfeil(){ return el("li",{class:"pfeil","aria-hidden":"true"},"→"); }
+function slideLesen(){
+  const q = el("div",{class:"qr-box mittel"});
+  setTimeout(()=>qr(q, tabletUrl(), 170),0);
   return el("div",{class:"peek-v"},
-    el("h2",{class:"wb-titel titel-sym"}, el("span",{class:"paar","aria-hidden":"true"}, osym("1F9D2"), osym("1F9D2")), "Euer Weg zur Lesefutter-Karte"),
-    el("ol",{class:"ablauf"},
-      karte(el("span",{class:"sternreihe"}, sternSvg(true)), "Lesestufe wählen"), pfeil(),
-      karte(osym("1F4D6"), "Lesen, was euch in der Bibliothek erwartet"), pfeil(),
-      karte(osym("1F4AC"), "Euch gegenseitig interviewen"), pfeil(),
-      karte(osym("270F"), el("span",{}, el("span",{style:"white-space:nowrap"},"Lesefutter-Karte"), " ausfüllen"))),
-    el("div",{class:"ziel-zeile"},
-      el("div",{class:"ziel"},
-        miniKarte(2),
-        el("p",{}, "Eure Lesefutter-Karte nehmt ihr mit in die Bibliothek.")),
-      el("div",{class:"qr-teil"}, q, el("p",{}, "Scannt den Code mit dem Tablet."),
-        el("a",{class:"klein-link no-print",href:"#tablet"},"Auf diesem Gerät öffnen"))));
+    el("h2",{class:"wb-titel"}, "Das erwartet euch in der Bibliothek"),
+    el("ol",{class:"ablauf2 drei"},
+      abKarte(1, el("span",{class:"ab-sym paar","aria-hidden":"true"}, osym("1F9D2"), osym("1F9D2")), "Setzt euch zu zweit zusammen."), abPfeil(),
+      abKarte(2, q, el("span",{}, "Scannt den Code mit dem Tablet.", el("a",{class:"klein-link no-print",href:"#tablet",style:"display:block;margin-top:.3rem"},"Auf diesem Gerät öffnen")), "haupt"), abPfeil(),
+      abKarte(3, el("span",{class:"sternreihe","aria-hidden":"true"}, sternSvg(true), sternSvg(true), sternSvg(false)), "Wählt eure Lesestufe.")));
+}
+function slideKarte(){
+  return el("div",{class:"peek-v"},
+    el("h2",{class:"wb-titel"}, "Eure Lesefutter-Karte"),
+    el("div",{class:"karte-zeile"},
+      el("ol",{class:"ablauf2 zwei"},
+        abKarte(1, el("span",{class:"ab-sym"}, osym("1F4AC")), "Interviewt euch gegenseitig."), abPfeil(),
+        abKarte(2, el("span",{class:"ab-sym"}, osym("270F")), "Füllt eure Karte aus.")),
+      el("div",{class:"ziel"}, miniKarte(2), el("p",{}, "Die Karte nehmt ihr mit in die Bibliothek."))));
 }
 function slideFragen(){
   return el("div",{class:"peek-v"},
@@ -676,12 +703,13 @@ function renderTablet(app){
     null));
   if(T.phase==="start") tabletStart(wrap);
   else if(T.phase==="sachtext") tabletSachtext(wrap);
+  else if(T.phase==="karte") tabletKarteStart(wrap);
   else tabletInterview(wrap);
   if(zeigeGross()){
     const gb = el("button",{class:"btn",type:"button","aria-pressed":gross?"true":"false",onclick:()=>{ document.body.classList.toggle("gross"); render(); }},osym("1F50D"),"Große Schrift");
     let w = wrap.querySelector(".werkzeuge");
     if(!w){ w = el("div",{class:"row werkzeuge",style:"margin-top:1rem"}); const nav = wrap.querySelector(".nav"); if(nav) wrap.insertBefore(w, nav); else wrap.append(w); }
-    w.append(gb);
+    w.prepend(gb);
   }
   app.append(wrap);
 }
@@ -730,29 +758,47 @@ function tabletSachtext(wrap){
   if(bilder.length) card.append(el("ul",{class:"pictos","aria-label":"Bildfassung"}, bilder.map(pictoNode)));
   const text = abschnittText();
   card.append(textMitWortbildern(text));
-  const istLetzter = T.ab===abschnitte().length-1;
-  const stoeber = istLetzter && IV.sachtext.stoebern ? (IV.sachtext.stoebern["stufe"+T.stufe]||"") : "";
-  if(stoeber){ const sn = textMitWortbildern(stoeber); sn.classList.add("stoeber"); card.append(sn); }
   const ue = isObj(G().uebersetzungen) ? G().uebersetzungen : {};
   if(T.tr && ue[T.tr] && Array.isArray(ue[T.tr].abschnitte)){
-    card.append(el("div",{class:"uebers",lang:T.tr,dir:RTL.includes(T.tr)?"rtl":"ltr"}, el("p",{}, ue[T.tr].abschnitte[T.ab]||""),
-      stoeber && IV.sachtext.stoebern_uebersetzt && IV.sachtext.stoebern_uebersetzt[T.tr] ? el("p",{}, IV.sachtext.stoebern_uebersetzt[T.tr]) : null));
+    card.append(el("div",{class:"uebers",lang:T.tr,dir:RTL.includes(T.tr)?"rtl":"ltr"}, el("p",{}, ue[T.tr].abschnitte[T.ab]||"")));
   }
   wrap.append(card);
   const tools = el("div",{class:"row werkzeuge",style:"margin-top:1rem"});
-  if(T.stufe===1) tools.append(readBtn(()=>text+(stoeber?" "+stoeber:"")));
+  if(T.stufe===1) tools.append(readBtn(()=>text));
   Object.keys(ue).forEach(c=>tools.append(el("button",{class:"btn",type:"button","aria-pressed":T.tr===c?"true":"false",onclick:()=>{ T.tr = T.tr===c ? null : c; render(); }},
     spracheName(c)+" · "+spracheNativ(c))));
   if(tools.childNodes.length) wrap.append(tools);
   const letzte = T.ab===abschnitte().length-1;
   wrap.append(el("div",{class:"nav"},
     el("button",{class:"btn big",type:"button",onclick:()=>{ if(T.ab===0){ T.phase="start"; T.stufe=null; } else T.ab--; render(); }}, IV.knopf.zurueck),
-    el("button",{class:"btn primary big",type:"button",onclick:()=>{ if(letzte){ T.phase="interview"; T.iv.schritt="rollen"; } else T.ab++; render(); }}, letzte ? IV.sachtext.weiter : IV.knopf.weiter)));
+    el("button",{class:"btn primary big",type:"button",onclick:()=>{ if(letzte){ T.phase="karte"; } else T.ab++; render(); }}, IV.knopf.weiter)));
+}
+// Seit v4_25: eigene Seite zwischen Sachtext und Interview. Sie trägt den festen Stöber-Satz (Lesebezug, L1) und leitet zur Lesefutter-Karte über.
+function tabletKarteStart(wrap){
+  const K = IV.karte_start || {};
+  wrap.append(el("h1",{}, K.titel || "Eure Lesefutter-Karte"));
+  const stoeber = IV.sachtext && IV.sachtext.stoebern ? (IV.sachtext.stoebern["stufe"+T.stufe]||"") : "";
+  const card = el("div",{class:"card-k figure-hello"}, el("img",{src:FIGUR_BUCH,alt:""}));
+  const textbox = el("div",{});
+  if(stoeber){ textbox.append(el("p",{class:"big-text",style:"margin:0"}, stoeber)); }
+  const ueS = IV.sachtext && IV.sachtext.stoebern_uebersetzt ? IV.sachtext.stoebern_uebersetzt : {};
+  if(T.tr && ueS[T.tr]) textbox.append(el("div",{class:"uebers",lang:T.tr,dir:RTL.includes(T.tr)?"rtl":"ltr"}, el("p",{}, ueS[T.tr])));
+  card.append(textbox);
+  wrap.append(card);
+  const ue = isObj(G().uebersetzungen) ? G().uebersetzungen : {};
+  const tools = el("div",{class:"row werkzeuge",style:"margin-top:1rem"});
+  if(T.stufe===1 && stoeber) tools.append(readBtn(()=>stoeber));
+  Object.keys(ue).filter(c=>ueS[c]).forEach(c=>tools.append(el("button",{class:"btn",type:"button","aria-pressed":T.tr===c?"true":"false",onclick:()=>{ T.tr = T.tr===c ? null : c; render(); }},
+    spracheName(c)+" · "+spracheNativ(c))));
+  if(tools.childNodes.length) wrap.append(tools);
+  wrap.append(el("div",{class:"nav"},
+    el("button",{class:"btn big",type:"button",onclick:()=>{ T.phase="sachtext"; T.ab=abschnitte().length-1; render(); }}, IV.knopf.zurueck),
+    el("button",{class:"btn primary big",type:"button",onclick:()=>{ T.phase="interview"; T.iv.schritt="rollen"; render(); }}, IV.sachtext.weiter || IV.knopf.weiter)));
 }
 function geheZu(schritt){ T.hist.push(JSON.stringify(T.iv)); T.iv.schritt = schritt; render(); }
 function ivZurueck(){
   if(T.hist.length){ T.iv = JSON.parse(T.hist.pop()); }
-  else { T.phase="sachtext"; T.ab=abschnitte().length-1; }
+  else { T.phase="karte"; }
   render();
 }
 function trText(getter){
@@ -872,7 +918,15 @@ function tabletInterview(wrap){
     const t2 = S(IV.abschluss);
     wrap.append(el("div",{class:"card-k figure-hello"}, el("img",{src:FIGUR_WINKT,alt:""}), el("p",{class:"big-text"}, t2)));
     lesen.push(t2);
-    wrap.append(navIv(el("button",{class:"btn primary big",type:"button",onclick:()=>{ T = neuesTablet(); render(); }}, IV.knopf.fertig)));
+    wrap.append(navIv(el("button",{class:"btn primary big",type:"button",onclick:()=>geheZu("schluss")}, IV.knopf.fertig)));
+  }else if(s==="schluss"){
+    // Seit v4_25: Schlussseite nach „Fertig“. Das Tablet speichert nichts; „Neu beginnen“ setzt es für das nächste Paar zurück.
+    // Danach geht es gemeinsam am Whiteboard weiter (Phase 3). Zurücksetzen für das nächste Paar: Seite neu laden.
+    const Z = IV.schluss || {};
+    const zt = S(Z.text);
+    wrap.append(el("div",{class:"card-k figure-hello"}, el("img",{src:FIGUR_WINKT,alt:""}),
+      el("div",{}, el("h1",{style:"margin:0 0 .6rem"}, Z.titel||"Ihr seid fertig!"), zt ? el("p",{class:"big-text",style:"margin:0"}, zt) : null)));
+    lesen.push(Z.titel||"", zt);
   }
   if(T.stufe===1 && lesen.length){
     const nav = wrap.querySelector(".nav");
@@ -1156,7 +1210,7 @@ function durchsicht(){
       if(isObj(u) && Array.isArray(u.abschnitte)) p.append(el("div",{class:"ro",lang:c,dir:RTL.includes(c)?"rtl":"ltr"}, el("strong",{lang:"de",dir:"ltr"}, spracheName(c)+" (maschinell übersetzt, nicht geprüft): "), u.abschnitte[i]||""));
     });
   });
-  if(IV && IV.sachtext && IV.sachtext.stoebern) p.append(el("div",{class:"ro"}, el("strong",{},"Fester Satz am Ende des Sachtexts (bei jedem Programm gleich, nicht von der KI): "), IV.sachtext.stoebern.stufe2));
+  if(IV && IV.sachtext && IV.sachtext.stoebern) p.append(el("div",{class:"ro"}, el("strong",{},"Fester Satz auf der Seite „Eure Lesefutter-Karte“ nach dem Sachtext (bei jedem Programm gleich, nicht von der KI): "), IV.sachtext.stoebern.stufe2));
   p.append(el("h3",{},"Rahmen des Antwortbriefs (Phase 3)"));
   p.append(abRahmenFeld());
   return p;
@@ -1310,7 +1364,7 @@ function llLesebezug(texte){ return texte.some(t=>stSaetze(t).some(x=>LL_LESEN.t
 function leitlinie(d){
   const tx = stTexte(d), st = [], sonst = [], neu = new Set();
   Object.entries(tx).forEach(([s,texte])=>{
-    // L1 (Lesebezug) ist seit v4_24 durch den festen Stöber-Satz der Website immer erfüllt und wird nicht mehr geprüft.
+    // L1 (Lesebezug) wird seit v4_24 nicht mehr geprüft: Den Lesebezug stellt der feste Stöber-Satz der Website her (seit v4_25 auf eigener Seite direkt nach dem Sachtext).
     if(texte.length && !texte[0].trim().endsWith("?")){ st.push(ST_STERNE[s]+": Abschnitt 1 endet nicht mit einer Frage, die der Besuch beantwortet (L2)."); neu.add(s); }
     const k = texte.map(t=>t.match(LL_KONTROLLE)).find(Boolean); if(k){ st.push(ST_STERNE[s]+": kontrollierende Sprache „"+k[0]+"“ (L3)."); neu.add(s); }
     const sc = texte.map(t=>t.match(LL_SCHULE)).find(Boolean); if(sc){ st.push(ST_STERNE[s]+": Schul- oder Prüfungswort „"+sc[0]+"“ (L4)."); neu.add(s); }
