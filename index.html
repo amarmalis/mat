@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+<!-- Stand v4_26 (01.12.2026): QR-Code für die Tablets enthält immer die Material-ID; „Große Schrift“ nur noch auf Seiten mit Fließtext, auf dem Handy ohne Überlauf. -->
 <!-- Stand v4_25 (29.11.2026): Anrede „Liebe“, Phase 2 am Whiteboard auf zwei Seiten (Lesen, Lesefutter-Karte), Seite „Eure Lesefutter-Karte“ am Tablet nach dem Sachtext, Schlussseite nach „Fertig“, „Große Schrift“ zuerst, neue Frage zu den Vermutungen. -->
 <head>
 <meta charset="utf-8">
@@ -378,7 +379,14 @@ input[type=text]{border:1px solid var(--line);border-radius:var(--radius-sm);pad
   .split,.peek{display:block}
   .qr-box{margin-bottom:1rem}
   .grid9{grid-template-columns:repeat(2,1fr)}
+  /* v4_26: Handy – Figur über dem Text, Karte unter den Schritten, Große Schrift ohne Überlauf */
+  .figure-hello{flex-direction:column;align-items:flex-start;gap:1rem}
+  .figure-hello img{width:6rem}
+  .holen{flex-direction:column;align-items:flex-start;gap:1.2rem}
+  body.gross .big-text,body.gross .tsteps li,body.gross .rollen li{font-size:1.9rem}
+  body.gross .big-text{letter-spacing:.03em;word-spacing:.1em}
 }
+.tablet{overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){ .boot{animation:none} }
 </style>
 </head>
@@ -503,7 +511,12 @@ function speak(text, lang){
 }
 function readBtn(getText){ return el("button",{class:"btn nur-sym",type:"button","aria-label":"Vorlesen",title:"Vorlesen",onclick:()=>speak(getText())},osym("1F50A")); }
 function baseUrl(){ return store("ms_base") || location.href.split("#")[0]; }
-function tabletUrl(){ return baseUrl() + "#tablet"; }
+// Seit v4_26: Die Tablet-Adresse trägt immer die ID des geöffneten Materials, auch wenn im Browser eine Adresse ohne ID gespeichert ist.
+function tabletUrl(){
+  let b = baseUrl();
+  if(MATERIAL_ID){ try{ const u = new URL(b, location.href); u.hash = ""; u.searchParams.set("id", MATERIAL_ID); b = u.toString(); }catch(e){} }
+  return b + "#tablet";
+}
 function qr(container, text, size){
   try{
     if(typeof QRCode==="undefined") throw new Error("no lib");
@@ -705,7 +718,10 @@ function renderTablet(app){
   else if(T.phase==="sachtext") tabletSachtext(wrap);
   else if(T.phase==="karte") tabletKarteStart(wrap);
   else tabletInterview(wrap);
-  if(zeigeGross()){
+  // Seit v4_26: „Große Schrift“ nur auf Seiten mit Fließtext. Auf den Auswahlseiten (Buchart, Themen, Format), beim Rollentausch
+  // und auf der Schlussseite vergrößert sie nichts Wesentliches; der einmal gewählte Modus bleibt dort aber erhalten.
+  const ohneGross = T.phase==="interview" && ["art","thema","format","tausch","schluss"].includes(T.iv.schritt);
+  if(zeigeGross() && !ohneGross){
     const gb = el("button",{class:"btn",type:"button","aria-pressed":gross?"true":"false",onclick:()=>{ document.body.classList.toggle("gross"); render(); }},osym("1F50D"),"Große Schrift");
     let w = wrap.querySelector(".werkzeuge");
     if(!w){ w = el("div",{class:"row werkzeuge",style:"margin-top:1rem"}); const nav = wrap.querySelector(".nav"); if(nav) wrap.insertBefore(w, nav); else wrap.append(w); }

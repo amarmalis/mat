@@ -1,6 +1,6 @@
 # Datenmodell: Programm, Lerngruppe, Material (Schema 0.8)
 
-Stand: 30.11.2026 · Website v4_25 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.13 (aktuell) · evaluiertes Material: 4714 (Lauf 15, Prompt v0.13)
+Stand: 01.12.2026 · Website v4_26 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.13 (aktuell) · evaluiertes Material: 4714 (Lauf 15, Prompt v0.13)
 
 Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil (Bibliotheksformular als JSON, Schema 0.5), das Lerngruppenprofil (Lehrkraft-Formular als JSON, Schema 0.4) und das Material (Ausgabe von LLM-Aufruf 2, **Schema 0.8**). Grundlage ist das Konzept „Vorbereitungsmaterial (Variante 5+1)“ vom 30.10.2026 mit der Änderung vom 31.10.2026 (Sachtext statt Geschichte). Frühere Fassungen liegen als `docs/Datenmodell_Schema_0.5.md` (verzweigte Geschichte), `docs/Datenmodell_Schema_0.6.md` (lineare Geschichte mit 4 Abschnitten) und `docs/Datenmodell_Schema_0.7.md` (lineare Geschichte mit 3 Abschnitten) im Repository.
 
@@ -61,7 +61,7 @@ Schema 0.4.
 1. Varianten des Sachtexts = `lesestufen`; dazu `stufe1`, wenn `foerder.lernen` oder `foerder.sprache` größer 0 ist; dazu `bild`, wenn `kaum_deutsch` = `true` ist oder `jahrgaenge` 1 oder 2 enthält.
 2. `wortbilder` sind Pflicht, wenn `foerder.lernen` oder `foerder.sprache` größer 0 ist.
 3. Je Eintrag in `sprachen` enthält das Material eine Übersetzung des Sachtexts, und zwar der einfachsten vorhandenen Stufe (in der Regel `stufe1`).
-4. `foerder.sehen` größer 0 → das Tablet bietet den Knopf „Große Schrift“ an.
+4. `foerder.sehen` größer 0 → das Tablet bietet den Knopf „Große Schrift“ an, und zwar nur auf Seiten mit Fließtext (Start, Sachtext, Lesefutter-Karte, Rollen, Lesetipp, Karte holen, Übertragen, Abschluss); nicht auf den Auswahlseiten (Buchart, Themen, Format), beim Rollentausch und auf der Schlussseite (seit v4_26). Der gewählte Modus bleibt beim Weiterblättern erhalten.
 5. `foerder.motorik`: keine eigene Wirkung; die Lesefutter-Karte besteht ohnehin nur aus Kreuzen.
 6. Die Vorlesefunktion zeigt die Website nur in `stufe1` (⭐).
 7. Enthält `lesestufen` den Wert `stufe3`, zeigen Tablet und Lesefutter-Karte die Zusatzfrage ⭐⭐⭐ (seit v4_24).
@@ -264,5 +264,7 @@ Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 1
 **29.11.2026:** 4714 mit v4_24 geprüft (Ergebnis siehe Prüfregeln). 4714 ist das Material der Expertenbewertung (RQ3). Piktogramm-Dateien 2450, 2688, 7116 ergänzt. Nach dem Test am Gerät Website v4_25: Anrede „Liebe“, Phase 2 am Whiteboard auf zwei Seiten, Tablet-Seite „Eure Lesefutter-Karte“ mit Stöber-Satz nach dem Sachtext, gekürzte Interview-Einleitung, Abschlusstext ohne „findet ihr“, Schlussseite nach „Fertig“, „Große Schrift“ als erster Knopf, neue Frage zu den Vermutungen. Material 4714 unverändert.
 
 **30.11.2026:** Prompt v0.12 mit Stilregeln für den Sachtext in Lauf 13 getestet (Rohfassung `materialien/archiv/4714_lauf13_sonnet_v0.12_roh.json`), nicht übernommen (Testbefund 21). Danach Programmprofil Schema 0.5 mit `besonderes` und `erlebnisse` (System Prompt 1 v0.4), System Prompt 2 v0.13 auf Basis von v0.11; Lauf 14, dann Präsentation im Profil gestrichen, Lauf 15. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 15 (Testbefund 22); Lauf 11b, 13, 14 und 15 liegen in `materialien/archiv/`.
+
+**01.12.2026:** Website v4_26. Der QR-Code für die Tablets enthält immer die ID des geöffneten Materials, auch wenn im Browser eine Adresse ohne ID gespeichert ist (Fehler beim Gerätetest: Tablet zeigte „Noch kein Material“). „Große Schrift“ nur noch auf Seiten mit Fließtext; auf dem Handy (bis 760 px Breite) steht die Figur über dem Text, die Karten unter den Schritten, und die große Schrift ist kleiner (1,9 statt 2,4 rem), sodass nichts mehr über den Rand läuft. Material 4714 unverändert.
 
 Korrekturen der Lehrkraft speichert die Lehrkraftansicht nur im Browser; das Whiteboard zeigt sie, die Tablets nicht. Damit die Tablets sie zeigen, lädt die Entwicklerin die geprüfte Fassung herunter (Bereich „Für die Entwicklung“; `meta.hinweis` vermerkt Datum und geänderte Felder) und ersetzt damit `materialien/<ID>.json`. In der Anwendung übernähme das die Plattform: Sie speichert die freigegebene Fassung zentral und liefert sie an alle Geräte aus.
