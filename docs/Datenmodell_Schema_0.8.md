@@ -1,6 +1,6 @@
 # Datenmodell: Programm, Lerngruppe, Material (Schema 0.8)
 
-Stand: 01.12.2026 · Website v4_26 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.13 (aktuell) · evaluiertes Material: 4714 (Lauf 15, Prompt v0.13)
+Stand: 02.12.2026 · Website v4_26 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.14 (aktuell) · evaluiertes Material: 4714 (Lauf 16, Prompt v0.14)
 
 Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil (Bibliotheksformular als JSON, Schema 0.5), das Lerngruppenprofil (Lehrkraft-Formular als JSON, Schema 0.4) und das Material (Ausgabe von LLM-Aufruf 2, **Schema 0.8**). Grundlage ist das Konzept „Vorbereitungsmaterial (Variante 5+1)“ vom 30.10.2026 mit der Änderung vom 31.10.2026 (Sachtext statt Geschichte). Frühere Fassungen liegen als `docs/Datenmodell_Schema_0.5.md` (verzweigte Geschichte), `docs/Datenmodell_Schema_0.6.md` (lineare Geschichte mit 4 Abschnitten) und `docs/Datenmodell_Schema_0.7.md` (lineare Geschichte mit 3 Abschnitten) im Repository.
 
@@ -8,7 +8,7 @@ Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil
 
 | ID | Programm | Bibliothek | Klasse | Erzeugt | Rolle |
 | --- | --- | --- | --- | --- | --- |
-| **4714** | Mama Muh in der Bücherei | Stadtbücherei Düsseldorf | 4a | Lauf 15, Claude Sonnet 5.5, Prompt v0.13, Programmprofil 0.5, 30.11.2026 (bis 30.11.: Lauf 11b, Prompt v0.9) | **Referenzprogramm; Gegenstand der Expertenbewertung** |
+| **4714** | Mama Muh in der Bücherei | Stadtbücherei Düsseldorf | 4a | Lauf 16, Claude Sonnet 5.5, Prompt v0.14, Programmprofil 0.5, 01.12.2026 (vorher: Lauf 15, Prompt v0.13; bis 30.11.: Lauf 11b, Prompt v0.9) | **Referenzprogramm; Gegenstand der Expertenbewertung** |
 | 4713 | Bibliotheksdetektive | Stadtbibliothek Straubing | 3b | Lauf 10b, Claude Sonnet 5.5, Prompt v0.9, 13.11.2026 | Entwicklungsprogramm |
 
 Beide Dateien sind unveränderte Rohfassungen (ohne Nachforderung, ohne Korrektur durch die Lehrkraft). Aufruf: `index.html?id=<ID>#<Ansicht>` mit den Ansichten `klasse`, `tablet`, `suchkarte`, `lehrkraft`.
@@ -175,7 +175,7 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ### Meta
 
-`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"`, `"system_2 v0.9"`, `"system_2 v0.10"`, `"system_2 v0.11"` bzw. `"system_2 v0.12"`), `erzeugt_am`, `hinweis`.
+`schema_version` = `"0.8"`, `lerngruppe`, `erzeugt_von`, `prompt_version` (`"system_2 v0.8"`, `"system_2 v0.9"`, `"system_2 v0.10"`, `"system_2 v0.11"`, `"system_2 v0.12"`, `"system_2 v0.13"` bzw. `"system_2 v0.14"`), `erzeugt_am`, `hinweis`.
 
 ### Entfallen gegenüber früheren Fassungen
 
@@ -185,7 +185,7 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
 
 ```json
 {
-  "meta": {"schema_version": "0.8", "lerngruppe": "4714", "erzeugt_von": "Claude Sonnet 5.5", "prompt_version": "system_2 v0.13", "erzeugt_am": "2026-11-30", "hinweis": null},
+  "meta": {"schema_version": "0.8", "lerngruppe": "4714", "erzeugt_von": "Claude Sonnet 5.5", "prompt_version": "system_2 v0.14", "erzeugt_am": "2026-12-01", "hinweis": null},
   "rahmen": {"_herkunft": "P", "klasse": "4a", "bibliothek": "Stadtbücherei Düsseldorf", "programmtitel": "Mama Muh in der Bücherei",
     "bilder": [{"datei": "bilder/bibliothek_kinderbereich.jpg", "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen", "nachweis": {"text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt", "…": "…"}}]},
   "generiert": {
@@ -193,14 +193,14 @@ Unverändert gegenüber 0.5: Bild-Eintrag `{"picto", "wort", "suchwort"}`; `pict
     "brief": {"text": "Hallo 4a!\n<…>\neuer Frido", "quellen": ["lerngruppe.klasse", "programmprofil.bibliothek", "programmprofil.titel"]},
     "bibliotheksblick": [{"bild": 0, "quellen": ["programmprofil.foto"]}],
     "sachtext": {
-      "quellen": ["programmprofil.besonderes", "programmprofil.erlebnisse", "programmprofil.worum_geht_es", "programmprofil.buch_oder_thema", "programmprofil.taetigkeiten_weiteres"],
+      "quellen": ["programmprofil.besonderes", "programmprofil.erlebnisse", "programmprofil.titel", "programmprofil.worum_geht_es", "programmprofil.buch_oder_thema", "programmprofil.taetigkeiten_weiteres"],
       "abschnitte": [
         {"text": {"stufe1": "<…>", "stufe2": "<…>", "stufe3": "<…>"}},
         {"text": {"stufe1": "<…>", "stufe2": "<…>", "stufe3": "<…>"}}
       ]
     },
     "uebersetzungen": {"ur": {"stufe": "stufe1", "abschnitte": ["<…>", "<…>"]}, "pt": {"stufe": "stufe1", "abschnitte": ["<…>", "<…>"]}},
-    "wortbilder": [{"picto": 3065, "wort": "Bücherei"}, {"picto": null, "wort": "Rallye", "suchwort": "Rallye"}, "…"],
+    "wortbilder": [{"picto": 3065, "wort": "Bibliothek"}, {"picto": null, "wort": "Tablet", "suchwort": "Tablet"}, "…"],
     "antwortbrief": {"anrede": "Liebe Stadtbücherei Düsseldorf,", "einleitung": "<…>", "vor_vermutungen": "<…>", "vor_fragen": "<…>", "schluss": "<…>", "gruss": "Bis bald, eure 4a"},
     "luecken": ["<…>", "<…>"]
   }
@@ -236,6 +236,12 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 
 **Ohne geladene Lerngruppe** (JSON nur eingefügt): Regel 8 prüft, dass alle Variantenfelder dieselben Varianten enthalten; die Regeln 2, 11 (Pflicht), 12 (Abgleich mit der Lerngruppe) und 17 entfallen.
 
+**Ergebnis für 4714, Lauf 16 (01.12.2026):** kein Fehler. Warnungen:
+- Regel 18: ⭐⭐⭐ nach LIX nicht deutlich schwerer als ⭐⭐ (27,9 / 36,8 / 38,5; Anstieg 1,7 statt 3). Wörter je Satz 6,1 / 7,8 / 10,9 und Nebensätze 0 / 0 / 43 % erfüllen die Ziele;
+- Piktogramme: 3 Wortbilder ohne Piktogramm (Tablet, Familie, Bücherwurm); Datei `24829` (Rätsel) mit Lauf 16 ergänzt.
+
+Die Regeln E1–E5 für ⭐ (Prompt v0.14) prüft kein Werkzeug; Prüfung durch Durchsicht (Testbefund 23).
+
 **Ergebnis für 4714, Lauf 15 (30.11.2026):** kein Fehler; Regel 18 erfüllt (Wörter je Satz 5,8 / 7,3 / 11,6; Nebensätze 0 / 0 / 43 %; LIX 28,2 / 33,1 / 40,0). Warnungen:
 - Piktogramme: 5 Wortbilder ohne Piktogramm (Lösungswort, Tablets, Bilderbuchkino, Bücherwurm, Rallye);
 - Regel 13: Übersetzungen länger als 180 Zeichen (ur 216/191, pt 192/188);
@@ -246,7 +252,7 @@ Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 1
 ## Offene Punkte
 
 - Längengrenzen der Abschnitte (180/300/450) und des Briefs (400) sind Setzungen.
-- Piktogramme für 4714 (Lauf 15): Dateien `8346` (Geschichte) und `16907` (erkunden) mit v4_25 ergänzt. 5 Wortbilder haben kein Piktogramm in der Liste (Lösungswort, Tablets, Bilderbuchkino, Bücherwurm, Rallye); das Tablet zeigt 8 der 13 Wortbilder. Ändern ließe sich das nur im Material, das dann keine Rohfassung mehr wäre. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
+- Piktogramme für 4714 (Lauf 16): Datei `24829` (Rätsel) ergänzt (Dateien `8346` Geschichte und `16907` erkunden seit v4_25). 3 Wortbilder haben kein Piktogramm in der Liste (Tablet, Familie, Bücherwurm); das Tablet zeigt 7 der 10 Wortbilder. Ändern ließe sich das nur im Material, das dann keine Rohfassung mehr wäre. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
 - `assets/interview/<sprache>.json`: keine Übersetzung des Interviews vorhanden. Ohne Datei bietet das Tablet im Interview keine Sprachwahl an; übersetzt sind nur Sachtext und Stöber-Satz.
 - `werkzeuge/stufen.py`: Der Überarbeitungsauftrag nennt L1 noch als Regel, obwohl Regel 19 L1 nicht mehr prüft. Die Wortliste zu L4 erfasst „kennenlernen“ als Schulwort (Fehlalarm).
 - Regel 18: `index.html` und `stufen.py` vergleichen gerundete LIX-Werte und runden unterschiedlich (JavaScript `Math.round`, Python `round`); bei Werten auf ,x5 weichen die Meldungen ab, bei 4714 meldet Python fälschlich „erfüllt“. Abhilfe: ungerundete Werte vergleichen, nur für die Anzeige runden.
@@ -266,5 +272,7 @@ Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 1
 **30.11.2026:** Prompt v0.12 mit Stilregeln für den Sachtext in Lauf 13 getestet (Rohfassung `materialien/archiv/4714_lauf13_sonnet_v0.12_roh.json`), nicht übernommen (Testbefund 21). Danach Programmprofil Schema 0.5 mit `besonderes` und `erlebnisse` (System Prompt 1 v0.4), System Prompt 2 v0.13 auf Basis von v0.11; Lauf 14, dann Präsentation im Profil gestrichen, Lauf 15. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 15 (Testbefund 22); Lauf 11b, 13, 14 und 15 liegen in `materialien/archiv/`.
 
 **01.12.2026:** Website v4_26. Der QR-Code für die Tablets enthält immer die ID des geöffneten Materials, auch wenn im Browser eine Adresse ohne ID gespeichert ist (Fehler beim Gerätetest: Tablet zeigte „Noch kein Material“). „Große Schrift“ nur noch auf Seiten mit Fließtext; auf dem Handy (bis 760 px Breite) steht die Figur über dem Text, die Karten unter den Schritten, und die große Schrift ist kleiner (1,9 statt 2,4 rem), sodass nichts mehr über den Rand läuft. Material 4714 unverändert.
+
+**02.12.2026:** Nach dem Gerätetest (⭐ zu schwer, obwohl die Kennwerte erfüllt sind) System Prompt 2 v0.14 mit Regeln E1–E5 für ⭐ (feste Zeitangaben, keine Rückverweise, keine trennbaren Verben mit Teil am Satzende, kurze bekannte Wörter, eine Aussage pro Satz); Lauf 16. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 16 (Testbefund 23); Lauf 15 bleibt in `materialien/archiv/`. Piktogramm-Datei 24829 ergänzt. Website unverändert (v4_26).
 
 Korrekturen der Lehrkraft speichert die Lehrkraftansicht nur im Browser; das Whiteboard zeigt sie, die Tablets nicht. Damit die Tablets sie zeigen, lädt die Entwicklerin die geprüfte Fassung herunter (Bereich „Für die Entwicklung“; `meta.hinweis` vermerkt Datum und geänderte Felder) und ersetzt damit `materialien/<ID>.json`. In der Anwendung übernähme das die Plattform: Sie speichert die freigegebene Fassung zentral und liefert sie an alle Geräte aus.

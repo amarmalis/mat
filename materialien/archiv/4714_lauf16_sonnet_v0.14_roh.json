@@ -1,0 +1,91 @@
+{
+  "meta": {"schema_version": "0.8", "lerngruppe": "4714", "erzeugt_von": "Claude Sonnet 5.5", "prompt_version": "system_2 v0.14", "erzeugt_am": "2026-12-01", "hinweis": null},
+  "rahmen": {
+    "_herkunft": "P",
+    "klasse": "4a",
+    "bibliothek": "Stadtbücherei Düsseldorf",
+    "programmtitel": "Mama Muh in der Bücherei",
+    "bilder": [
+      {
+        "datei": "bilder/bibliothek_kinderbereich.jpg",
+        "beschreibung": "Kinderbereich einer Bibliothek mit Regenbogenteppich, Sitzhockern und Bilderbuchregalen",
+        "nachweis": {
+          "text": "Foto: Libraries Team, CC BY 2.0, Ausschnitt",
+          "titel": "Colourful children's library in Chelmsford",
+          "urheber": "Libraries Team",
+          "quelle": "https://www.flickr.com/photos/135302410@N02/40360811374/",
+          "lizenz": "CC BY 2.0",
+          "lizenz_url": "https://creativecommons.org/licenses/by/2.0/",
+          "hinweis": "Platzhalter für den Prototyp, nicht die Stadtbücherei Düsseldorf"
+        }
+      }
+    ]
+  },
+  "generiert": {
+    "_herkunft": "G",
+    "brief": {
+      "text": "Hallo 4a!\nIch bin Frido, ein Biber. Bald besucht ihr die Stadtbücherei Düsseldorf und das Programm „Mama Muh in der Bücherei“. Ich bin gespannt, was euch dort erwartet! Am Ende dieser Stunde schreibt ihr der Bücherei einen Brief. Den bringe ich hin.\neuer Frido",
+      "quellen": ["lerngruppe.klasse", "programmprofil.bibliothek", "programmprofil.titel"]
+    },
+    "bibliotheksblick": [{"bild": 0, "quellen": ["programmprofil.foto"]}],
+    "sachtext": {
+      "quellen": ["programmprofil.besonderes", "programmprofil.erlebnisse", "programmprofil.titel", "programmprofil.worum_geht_es", "programmprofil.buch_oder_thema", "programmprofil.taetigkeiten_weiteres"],
+      "abschnitte": [
+        {
+          "text": {
+            "stufe1": "Beim Besuch erkundet ihr die Bibliothek in Gruppen. Jede Gruppe hat ein Tablet. Ihr hört eine spannende Geschichte von Mama Muh. Was erlebt Mama Muh in der Bibliothek?",
+            "stufe2": "Beim Besuch erkundet ihr die Bibliothek selbstständig in Gruppen. Dabei macht jede Gruppe eine Rallye mit einem Tablet. Außerdem hört ihr eine spannende Geschichte von Mama Muh. Was erlebt Mama Muh wohl in der Bibliothek?",
+            "stufe3": "Bei eurem Besuch erkundet ihr die Bibliothek selbstständig in Gruppen. Dabei macht ihr eine Rallye, bei der jede Gruppe mit einem Tablet unterwegs ist. Außerdem hört ihr eine spannende Geschichte von Mama Muh. Wisst ihr schon, was Mama Muh wohl in der Bibliothek erlebt?"
+          }
+        },
+        {
+          "text": {
+            "stufe1": "Die Geschichte steht in einem Buch. Ihr trefft Familie Bücherwurm. Zusammen löst ihr ein Rätsel. Die Lösung ist ein Wort. Am Ende sucht ihr den kleinen Bücherwurm.",
+            "stufe2": "Die Geschichte stammt aus einem Buch. Außerdem trefft ihr noch Familie Bücherwurm. Gemeinsam rätselt ihr und knobelt ein Lösungswort aus. Am Ende sucht ihr den kleinen Bücherwurm.",
+            "stufe3": "Die Geschichte, die ihr hört, stammt aus einem Buch. Außerdem begegnet ihr Familie Bücherwurm, und wenn ihr gemeinsam rätselt, knobelt ihr ein Lösungswort aus. Zum Schluss sucht ihr nach dem kleinen Bücherwurm."
+          }
+        }
+      ]
+    },
+    "uebersetzungen": {
+      "ur": {
+        "stufe": "stufe1",
+        "abschnitte": [
+          "دورے کے دوران آپ گروہوں میں لائبریری کو دریافت کرتے ہیں۔ ہر گروہ کے پاس ایک ٹیبلٹ ہوتا ہے۔ آپ Mama Muh کی ایک دلچسپ کہانی سنتے ہیں۔ لائبریری میں Mama Muh کے ساتھ کیا ہوتا ہے؟",
+          "یہ کہانی ایک کتاب میں ہے۔ آپ Familie Bücherwurm سے ملتے ہیں۔ مل کر آپ ایک پہیلی حل کرتے ہیں۔ اس کا حل ایک لفظ ہے۔ آخر میں آپ چھوٹے Bücherwurm کو تلاش کرتے ہیں۔"
+        ]
+      },
+      "pt": {
+        "stufe": "stufe1",
+        "abschnitte": [
+          "Na visita, vocês exploram a biblioteca em grupos. Cada grupo tem um tablet. Vocês ouvem uma história emocionante sobre a Mama Muh. O que a Mama Muh vive na biblioteca?",
+          "A história está num livro. Vocês encontram a família Bücherwurm. Juntos, vocês resolvem um enigma. A solução é uma palavra. No fim, vocês procuram o pequeno Bücherwurm."
+        ]
+      }
+    },
+    "wortbilder": [
+      {"picto": 3065, "wort": "Bibliothek"},
+      {"picto": 7116, "wort": "Gruppe"},
+      {"picto": null, "wort": "Tablet", "suchwort": "Tablet"},
+      {"picto": 8346, "wort": "Geschichte"},
+      {"picto": 2450, "wort": "Buch"},
+      {"picto": null, "wort": "Familie", "suchwort": "Familie"},
+      {"picto": null, "wort": "Bücherwurm", "suchwort": "Bücherwurm"},
+      {"picto": 24829, "wort": "Rätsel"},
+      {"picto": 16907, "wort": "erkundet"},
+      {"picto": 6947, "wort": "sucht"}
+    ],
+    "antwortbrief": {
+      "anrede": "Liebe Stadtbücherei Düsseldorf,",
+      "einleitung": "wir sind die Klasse 4a und kommen bald zu euch. Wir freuen uns schon auf „Mama Muh in der Bücherei“ und auf die Rallye mit den Tablets.",
+      "vor_vermutungen": "Wir haben schon überlegt, was uns erwarten könnte:",
+      "vor_fragen": "Wir haben auch noch ein paar Fragen an euch:",
+      "schluss": "Wir sind sehr gespannt auf Mama Muh und freuen uns auf euch.",
+      "gruss": "Bis bald, eure 4a"
+    },
+    "luecken": [
+      "Ob die Kinder beim Besuch Bücher ausleihen können, ist noch offen.",
+      "Ob die Kinder für den Besuch etwas mitbringen sollen, ist noch offen."
+    ]
+  }
+}

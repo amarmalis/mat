@@ -1,6 +1,6 @@
 # Eingabe für Stufe 2 (Vorlage)
 
-Gilt ab System Prompt 2 v0.9; aktuell ist v0.13 (`prompts/system_2_v0.13.md`, mit Programmprofil Schema 0.5). v0.12 wurde in Lauf 13 getestet und nicht übernommen.
+Gilt ab System Prompt 2 v0.9; aktuell ist v0.14 (`prompts/system_2_v0.14.md`, mit Programmprofil Schema 0.5). v0.12 wurde in Lauf 13 getestet und nicht übernommen.
 
 Diese Nachricht folgt im selben Chat auf den System Prompt 2 (oder steht direkt darunter in der ersten Nachricht). Kopiere nur den Teil im Codeblock und ersetze die Teile in spitzen Klammern (die Klammern fallen weg).
 
