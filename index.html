@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+<!-- Stand v4_27 (02.12.2026): Lesefutter-Karten am Bildschirm als verkleinertes A4-Blatt statt Umbruch (Handy, schmale Fenster); Druck unverändert. -->
 <!-- Stand v4_26 (01.12.2026): QR-Code für die Tablets enthält immer die Material-ID; „Große Schrift“ nur noch auf Seiten mit Fließtext, auf dem Handy ohne Überlauf. -->
 <!-- Stand v4_25 (29.11.2026): Anrede „Liebe“, Phase 2 am Whiteboard auf zwei Seiten (Lesen, Lesefutter-Karte), Seite „Eure Lesefutter-Karte“ am Tablet nach dem Sachtext, Schlussseite nach „Fertig“, „Große Schrift“ zuerst, neue Frage zu den Vermutungen. -->
 <head>
@@ -283,7 +284,7 @@ input[type=text]{border:1px solid var(--line);border-radius:var(--radius-sm);pad
 .phases li{margin:.25rem 0}
 
 /* Lesefutter-Karten (Druck: zwei Karten je A4-Hochformat) */
-.sheet{background:#fff;color:#000;max-width:210mm;margin:0 auto 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.sheet{background:#fff;color:#000;width:210mm;max-width:none;margin:0 auto 1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 .card{height:148mm;padding:6mm 8mm 5mm;display:flex;flex-direction:column;gap:2mm;font-size:10pt;line-height:1.2;overflow:hidden;color:#000}
 .card + .card{border-top:1.5px dashed #777;position:relative}
 .card + .card::before{content:"✂";position:absolute;top:-3.4mm;left:4mm;font-size:12pt;background:#fff;padding:0 1mm;color:#555}
@@ -366,7 +367,7 @@ input[type=text]{border:1px solid var(--line);border-radius:var(--radius-sm);pad
   .topnav,.no-print,.lizenz{display:none!important}
   body{background:#fff;color:#000}
   main{padding:0;max-width:none}
-  .sheet{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:210mm}
+  .sheet{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:210mm;zoom:1!important}
 }
 @media (max-width:760px){
   .letter{padding:1.4rem}
@@ -999,12 +1000,23 @@ function karte(){
   c.append(el("div",{class:"fund"}, el("span",{},K.fund), el("span",{class:"l"}), el("span",{class:"l voll"})));
   return c;
 }
+function karteEinpassen(b){
+  b.style.zoom = "";
+  const box = b.parentElement, cs = getComputedStyle(box);
+  const frei = box.clientWidth - parseFloat(cs.paddingLeft||0) - parseFloat(cs.paddingRight||0), breit = b.offsetWidth;
+  if(breit > frei && frei > 0) b.style.zoom = String(frei/breit);
+}
 function renderSuchkarte(app){
   if(!IV){ app.append(el("div",{class:"panel"}, el("p",{style:"margin:0"},"Die Texte für die Lesefutter-Karte fehlen (assets/interview/de.json)."))); return; }
   app.append(el("div",{class:"row no-print",style:"margin-bottom:1rem"},
     el("button",{class:"btn primary",type:"button",onclick:()=>window.print()},"Lesefutter-Karten drucken"),
     el("span",{class:"muted"},"Ein A4-Blatt enthält zwei Karten zum Auseinanderschneiden.")));
-  app.append(el("div",{class:"sheet"}, karte(), karte()));
+  const blatt = el("div",{class:"sheet"}, karte(), karte());
+  app.append(blatt);
+  // Seit v4_27: Am Bildschirm wird das A4-Blatt als Ganzes verkleinert, statt umzubrechen (schmale Fenster, Handy).
+  // Der Druck bleibt unverändert (zoom:1 in @media print).
+  karteEinpassen(blatt);
+  if(!window._karteResize){ window._karteResize = true; window.addEventListener("resize", ()=>{ const b=document.querySelector(".sheet"); if(b && b.isConnected) karteEinpassen(b); }); }
 }
 
 // ===== Prüfung Material-Schema 0.8 (spiegelt werkzeuge/validate08.py) =====

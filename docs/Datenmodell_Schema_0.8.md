@@ -1,6 +1,6 @@
 # Datenmodell: Programm, Lerngruppe, Material (Schema 0.8)
 
-Stand: 02.12.2026 · Website v4_26 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.14 (aktuell) · evaluiertes Material: 4714 (Lauf 16, Prompt v0.14)
+Stand: 02.12.2026 · Website v4_27 · Programmprofil Schema 0.5 · Prompt system_1 v0.4, system_2 v0.14 (aktuell) · evaluiertes Material: 4714 (Lauf 16, Prompt v0.14)
 
 Das Datenmodell legt drei Datenstrukturen des Prototyps fest: das Programmprofil (Bibliotheksformular als JSON, Schema 0.5), das Lerngruppenprofil (Lehrkraft-Formular als JSON, Schema 0.4) und das Material (Ausgabe von LLM-Aufruf 2, **Schema 0.8**). Grundlage ist das Konzept „Vorbereitungsmaterial (Variante 5+1)“ vom 30.10.2026 mit der Änderung vom 31.10.2026 (Sachtext statt Geschichte). Frühere Fassungen liegen als `docs/Datenmodell_Schema_0.5.md` (verzweigte Geschichte), `docs/Datenmodell_Schema_0.6.md` (lineare Geschichte mit 4 Abschnitten) und `docs/Datenmodell_Schema_0.7.md` (lineare Geschichte mit 3 Abschnitten) im Repository.
 
@@ -238,7 +238,7 @@ Drei Zustände: erfüllt, Warnung, Fehler. Dieselben Regeln prüfen die Lehrkraf
 
 **Ergebnis für 4714, Lauf 16 (01.12.2026):** kein Fehler. Warnungen:
 - Regel 18: ⭐⭐⭐ nach LIX nicht deutlich schwerer als ⭐⭐ (27,9 / 36,8 / 38,5; Anstieg 1,7 statt 3). Wörter je Satz 6,1 / 7,8 / 10,9 und Nebensätze 0 / 0 / 43 % erfüllen die Ziele;
-- Piktogramme: 3 Wortbilder ohne Piktogramm (Tablet, Familie, Bücherwurm); Datei `24829` (Rätsel) mit Lauf 16 ergänzt.
+- Piktogramme: 3 Wortbilder ohne Piktogramm (Tablet, Familie, Bücherwurm); Datei `24829` (Rätsel) liegt im Repository (aus einem früheren Lauf).
 
 Die Regeln E1–E5 für ⭐ (Prompt v0.14) prüft kein Werkzeug; Prüfung durch Durchsicht (Testbefund 23).
 
@@ -252,7 +252,7 @@ Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 1
 ## Offene Punkte
 
 - Längengrenzen der Abschnitte (180/300/450) und des Briefs (400) sind Setzungen.
-- Piktogramme für 4714 (Lauf 16): Datei `24829` (Rätsel) ergänzt (Dateien `8346` Geschichte und `16907` erkunden seit v4_25). 3 Wortbilder haben kein Piktogramm in der Liste (Tablet, Familie, Bücherwurm); das Tablet zeigt 7 der 10 Wortbilder. Ändern ließe sich das nur im Material, das dann keine Rohfassung mehr wäre. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
+- Piktogramme für 4714 (Lauf 16): Datei `24829` (Rätsel) liegt bereits im Repository; `8346` (Geschichte) und `16907` (erkunden) seit v4_25. 3 Wortbilder haben kein Piktogramm in der Liste (Tablet, Familie, Bücherwurm); das Tablet zeigt 7 der 10 Wortbilder. Ändern ließe sich das nur im Material, das dann keine Rohfassung mehr wäre. Ausnahme Biber (7055): Die Website zeigt dafür die Frido-Figur (`assets/biber/biber-kopf.svg`); `7055.png` ist nicht nötig.
 - `assets/interview/<sprache>.json`: keine Übersetzung des Interviews vorhanden. Ohne Datei bietet das Tablet im Interview keine Sprachwahl an; übersetzt sind nur Sachtext und Stöber-Satz.
 - `werkzeuge/stufen.py`: Der Überarbeitungsauftrag nennt L1 noch als Regel, obwohl Regel 19 L1 nicht mehr prüft. Die Wortliste zu L4 erfasst „kennenlernen“ als Schulwort (Fehlalarm).
 - Regel 18: `index.html` und `stufen.py` vergleichen gerundete LIX-Werte und runden unterschiedlich (JavaScript `Math.round`, Python `round`); bei Werten auf ,x5 weichen die Meldungen ab, bei 4714 meldet Python fälschlich „erfüllt“. Abhilfe: ungerundete Werte vergleichen, nur für die Anzeige runden.
@@ -273,6 +273,8 @@ Zum Vergleich Lauf 11b (Prompt v0.9, bis 30.11. Material der Befragung): Regel 1
 
 **01.12.2026:** Website v4_26. Der QR-Code für die Tablets enthält immer die ID des geöffneten Materials, auch wenn im Browser eine Adresse ohne ID gespeichert ist (Fehler beim Gerätetest: Tablet zeigte „Noch kein Material“). „Große Schrift“ nur noch auf Seiten mit Fließtext; auf dem Handy (bis 760 px Breite) steht die Figur über dem Text, die Karten unter den Schritten, und die große Schrift ist kleiner (1,9 statt 2,4 rem), sodass nichts mehr über den Rand läuft. Material 4714 unverändert.
 
-**02.12.2026:** Nach dem Gerätetest (⭐ zu schwer, obwohl die Kennwerte erfüllt sind) System Prompt 2 v0.14 mit Regeln E1–E5 für ⭐ (feste Zeitangaben, keine Rückverweise, keine trennbaren Verben mit Teil am Satzende, kurze bekannte Wörter, eine Aussage pro Satz); Lauf 16. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 16 (Testbefund 23); Lauf 15 bleibt in `materialien/archiv/`. Piktogramm-Datei 24829 ergänzt. Website unverändert (v4_26).
+**02.12.2026:** Nach dem Gerätetest (⭐ zu schwer, obwohl die Kennwerte erfüllt sind) System Prompt 2 v0.14 mit Regeln E1–E5 für ⭐ (feste Zeitangaben, keine Rückverweise, keine trennbaren Verben mit Teil am Satzende, kurze bekannte Wörter, eine Aussage pro Satz); Lauf 16. `materialien/4714.json` ist seitdem die unveränderte Ausgabe von Lauf 16 (Testbefund 23); Lauf 15 bleibt in `materialien/archiv/`. Piktogramm-Datei 24829 lag bereits vor. Website unverändert (v4_26).
+
+**02.12.2026 (Website v4_27):** Die Lesefutter-Karten (`#suchkarte`) brachen auf schmalen Bildschirmen um (Handy: Themen ohne Beschriftung, Namenszeile über den Rand). Seitdem zeigt der Bildschirm das A4-Blatt immer im Druckformat und verkleinert es als Ganzes auf die verfügbare Breite; der Druck ist unverändert (geprüft mit PDF-Ausgabe, eine A4-Seite).
 
 Korrekturen der Lehrkraft speichert die Lehrkraftansicht nur im Browser; das Whiteboard zeigt sie, die Tablets nicht. Damit die Tablets sie zeigen, lädt die Entwicklerin die geprüfte Fassung herunter (Bereich „Für die Entwicklung“; `meta.hinweis` vermerkt Datum und geänderte Felder) und ersetzt damit `materialien/<ID>.json`. In der Anwendung übernähme das die Plattform: Sie speichert die freigegebene Fassung zentral und liefert sie an alle Geräte aus.
